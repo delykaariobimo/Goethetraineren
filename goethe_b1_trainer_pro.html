@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Goethe B1 Trainer Pro</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{--paper:#F1EADB;--paper2:#FBF7EE;--ink:#221D15;--soft:#675D4C;--red:#BC4235;--redx:#9A3025;--green:#477A45;--blue:#3F6680;--line:rgba(34,29,21,.14);}
+html,body{margin:0;padding:0;}
+body{font-family:'Hanken Grotesk',-apple-system,sans-serif;color:var(--ink);background:var(--paper);background-image:radial-gradient(120% 90% at 100% 0%,rgba(188,66,53,.06),transparent 60%);min-height:100vh;line-height:1.5;}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");}
+.wrap{max-width:720px;margin:0 auto;padding:26px 18px 60px;position:relative;z-index:1;}
+.id{color:var(--blue);font-style:italic;}
+.kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:700;}
+h1{font-family:'Fraunces',serif;font-weight:600;font-size:37px;line-height:1.03;margin:6px 0;letter-spacing:-.01em;}
+.lede{color:var(--soft);font-size:15px;line-height:1.5;max-width:50ch;}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:24px;}
+.mod{text-align:left;background:var(--paper2);border:1.5px solid var(--line);border-radius:14px;padding:16px 15px;cursor:pointer;font-family:inherit;color:var(--ink);transition:.18s;box-shadow:0 14px 30px -30px rgba(34,29,21,.6);position:relative;overflow:hidden;}
+.mod:hover,.mod:active{transform:translateY(-3px);border-color:var(--red);}
+.mod .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(188,66,53,.1);color:var(--red);margin-bottom:10px;font-size:19px;}
+.mod h3{font-family:'Fraunces',serif;font-weight:600;font-size:17px;margin:0;line-height:1.1;}
+.mod .sub{color:var(--blue);font-style:italic;font-size:12.5px;margin:1px 0 6px;}
+.mod p{margin:0;font-size:12px;color:var(--soft);line-height:1.4;}
+.mod .no{position:absolute;top:12px;right:14px;font-family:'Fraunces',serif;font-weight:700;font-size:14px;color:var(--line);}
+.info{margin-top:14px;background:var(--paper2);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;}
+.info .ih{font-family:'Fraunces',serif;font-size:16px;font-weight:600;margin:0 0 4px;}
+.info table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px;}
+.info td{padding:7px 4px;border-bottom:1px solid var(--line);}
+.info td:first-child{font-weight:600;}.info td:last-child{text-align:right;color:var(--soft);}
+.info tr:last-child td{border-bottom:none;}
+.tip{background:rgba(63,102,128,.07);border:1px solid rgba(63,102,128,.25);border-left:3px solid var(--blue);border-radius:10px;padding:11px 14px;margin-bottom:14px;font-size:13px;line-height:1.5;}
+.tip b{color:var(--blue);}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap;}
+.back{display:inline-flex;align-items:center;gap:6px;background:var(--paper2);border:1.5px solid var(--line);border-radius:9px;padding:9px 13px;cursor:pointer;font-family:inherit;font-weight:600;font-size:13px;color:var(--ink);transition:.15s;}
+.back:hover{border-color:var(--red);color:var(--red);}
+.top h2{font-family:'Fraunces',serif;font-weight:600;font-size:23px;margin:0;line-height:1;}
+.top .sub{color:var(--blue);font-style:italic;font-size:13px;}
+.spacer{flex:1;}
+.card{background:var(--paper2);border:1.5px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 1px 0 rgba(34,29,21,.04),0 18px 40px -34px rgba(34,29,21,.5);}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:9px;overflow:hidden;background:var(--paper);flex-wrap:wrap;}
+.seg button{border:none;background:none;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--soft);padding:9px 13px;cursor:pointer;transition:.15s;}
+.seg button.on{background:var(--ink);color:var(--paper2);}
+.btn{display:inline-flex;align-items:center;gap:7px;background:var(--red);color:#fff;border:none;cursor:pointer;font-family:inherit;font-weight:600;font-size:14px;padding:11px 17px;border-radius:10px;transition:.18s;box-shadow:0 8px 18px -10px var(--red);}
+.btn:hover{background:var(--redx);}
+.btn.ghost{background:var(--paper);color:var(--ink);border:1.5px solid var(--line);box-shadow:none;}
+.btn.ghost:hover{background:#fff;border-color:var(--red);}
+.btn.big{font-size:15px;padding:13px 20px;}
+.badge{font-size:12.5px;color:var(--soft);font-weight:600;}
+.center{text-align:center;padding:24px 10px 12px;}
+.center .big{font-size:34px;}
+.center p{color:var(--soft);margin:12px 0 16px;font-size:14px;}
+.passage{background:var(--paper);border:1.5px solid var(--line);border-radius:11px;padding:15px 17px;line-height:1.7;font-size:15px;margin:14px 0 6px;}
+.passage h5{font-family:'Fraunces',serif;font-size:16px;margin:0 0 7px;font-weight:600;}
+.q{margin-top:18px;padding-top:18px;border-top:1px dashed var(--line);}
+.q.first{border-top:none;margin-top:14px;padding-top:0;}
+.qnum{font-family:'Fraunces',serif;font-style:italic;color:var(--red);font-size:13px;}
+.qtext{font-size:15.5px;font-weight:600;line-height:1.4;margin:3px 0 11px;}
+.opt{width:100%;text-align:left;display:flex;align-items:center;gap:10px;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:7px;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink);transition:.12s;}
+.opt:hover:not([disabled]){border-color:var(--ink);}
+.opt[disabled]{cursor:default;}
+.opt .key{width:21px;height:21px;flex:none;border:1.5px solid var(--line);border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--soft);}
+.opt.sel{border-color:var(--ink);background:#fff;}
+.opt.sel .key{background:var(--ink);border-color:var(--ink);color:#fff;}
+.opt.correct{background:rgba(71,122,69,.1);border-color:var(--green);color:var(--green);}
+.opt.correct .key{background:var(--green);border-color:var(--green);color:#fff;}
+.opt.wrong{background:rgba(188,66,53,.08);border-color:var(--red);color:var(--redx);}
+.opt.wrong .key{background:var(--red);border-color:var(--red);color:#fff;}
+.exp{margin-top:5px;border-radius:9px;overflow:hidden;border:1px solid var(--line);display:none;}
+.exp.show{display:block;}
+.exp .de{padding:9px 12px;font-size:13.5px;line-height:1.5;background:var(--paper);border-left:3px solid var(--red);}
+.exp .idn{padding:9px 12px;font-size:13.5px;line-height:1.5;background:rgba(63,102,128,.07);border-left:3px solid var(--blue);color:#33485a;font-style:italic;}
+.flag{font-style:normal;font-weight:700;font-size:10px;letter-spacing:.12em;margin-right:7px;}
+.result{margin-top:18px;text-align:center;padding:18px;background:var(--paper);border-radius:12px;border:1.5px solid var(--line);display:none;}
+.result.show{display:block;animation:fade .4s ease both;}
+.result .score{font-family:'Fraunces',serif;font-size:40px;font-weight:700;line-height:1;}
+.result .pct{color:var(--soft);font-size:14px;margin:4px 0 14px;}
+.prompt{background:var(--paper);border:1.5px dashed var(--line);border-radius:11px;padding:14px 16px;margin-bottom:13px;}
+.prompt .lab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:5px;}
+.prompt p{margin:0 0 4px;font-size:15px;line-height:1.5;}
+.prompt ul{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.6;}
+textarea{width:100%;min-height:150px;background:var(--paper);border:1.5px solid var(--line);border-radius:11px;padding:13px;font-family:'Hanken Grotesk',sans-serif;font-size:15px;line-height:1.6;color:var(--ink);resize:vertical;}
+textarea:focus{outline:none;border-color:var(--red);}
+.muster{background:var(--paper);border-radius:10px;padding:13px 15px;font-size:14px;line-height:1.65;border:1.5px solid var(--line);white-space:pre-line;}
+h4{font-family:'Fraunces',serif;font-weight:600;font-size:15px;margin:16px 0 7px;}
+.check{list-style:none;padding:0;margin:6px 0 0;}
+.check li{display:flex;gap:9px;align-items:flex-start;padding:7px 0;font-size:14px;border-bottom:1px solid var(--line);}
+.check li:last-child{border-bottom:none;}
+.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--green);flex:none;}
+.ibtn{background:var(--paper);border:1.5px solid var(--line);border-radius:9px;display:inline-flex;align-items:center;gap:6px;padding:9px 13px;cursor:pointer;color:var(--soft);font-family:inherit;font-weight:600;font-size:13px;transition:.15s;}
+.ibtn:hover{color:var(--red);border-color:var(--red);}
+.stat-row{display:flex;gap:11px;margin-bottom:14px;flex-wrap:wrap;}
+.stat-box{flex:1;min-width:28%;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center;}
+.stat-box .n{font-family:'Fraunces',serif;font-size:28px;font-weight:700;line-height:1;}
+.stat-box .l{font-size:11px;color:var(--soft);margin-top:5px;}
+.bar-row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:13.5px;}
+.bar-row .nm{width:108px;flex:none;font-weight:600;}
+.bar-track{flex:1;height:18px;background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+.bar-fill{height:100%;background:var(--red);border-radius:5px;transition:width .6s ease;}
+.bar-row .v{width:44px;text-align:right;color:var(--soft);font-weight:600;flex:none;}
+.hist{font-size:13px;}
+.hist .h{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);}
+.hist .h:last-child{border-bottom:none;}
+.hist .dt{color:var(--soft);}
+.flip{perspective:1200px;margin:16px 0;}
+.flip-in{position:relative;width:100%;min-height:240px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer;}
+.flip.flipped .flip-in{transform:rotateY(180deg);}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;}
+.face.front{background:var(--paper2);}
+.face.back{background:#fff;transform:rotateY(180deg);}
+.face .word{font-family:'Fraunces',serif;font-size:27px;font-weight:600;line-height:1.15;}
+.face .trans{font-size:23px;font-weight:600;color:var(--blue);}
+.face .bsp{font-size:14px;color:var(--soft);font-style:italic;margin-top:12px;line-height:1.5;}
+.face .hint{position:absolute;bottom:12px;font-size:11px;color:var(--soft);letter-spacing:.08em;text-transform:uppercase;}
+.fc-prog{height:8px;background:var(--paper);border:1px solid var(--line);border-radius:5px;overflow:hidden;margin-bottom:6px;}
+.fc-prog > div{height:100%;background:var(--green);}
+.fc-actions{display:flex;gap:10px;margin-top:6px;}
+.fc-actions .btn{flex:1;justify-content:center;text-align:center;}
+.timerbar{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:var(--paper2);padding:11px 16px;border-radius:12px;margin-bottom:14px;font-weight:600;}
+.timerbar.warn{background:var(--redx);animation:pulse 1s infinite;}
+.timerbar .t{font-family:'Fraunces',serif;font-size:22px;font-variant-numeric:tabular-nums;}
+.sec-title{font-family:'Fraunces',serif;font-size:17px;font-weight:600;margin:20px 0 0;padding-top:16px;border-top:2px solid var(--line);}
+.foot{text-align:center;font-size:12px;color:var(--soft);margin-top:24px;opacity:.85;line-height:1.5;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+@keyframes pulse{50%{opacity:.85;}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;}h1{font-size:30px;}.mod h3{font-size:15px;}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* =================== GRAMMATIK (120) =================== */
+var GRAMMATIK=[
+{f:"Wenn ich mehr Zeit ___, würde ich öfter Sport machen.",o:["habe","hätte","hatte","haben"],c:1,de:"Konjunktiv II für irreale Wünsche: hätte.",id:"Konjunktiv II untuk pengandaian: hätte."},
+{f:"Ich freue mich ___ das Wochenende.",o:["an","auf","über","für"],c:1,de:"sich freuen auf + Akkusativ (Zukunft).",id:"sich freuen auf = menantikan."},
+{f:"Das ist der Mann, ___ mir geholfen hat.",o:["der","den","dem","das"],c:0,de:"Relativpronomen Nominativ: der.",id:"Relatif nominatif: der."},
+{f:"___ es regnet, gehen wir spazieren.",o:["Weil","Obwohl","Damit","Deshalb"],c:1,de:"Obwohl = Gegensatz.",id:"Obwohl = kontras."},
+{f:"Ich habe das Buch ___ Bruder gegeben.",o:["mein","meinen","meinem","meiner"],c:2,de:"Dativ-Objekt: meinem Bruder.",id:"Objek datif: meinem Bruder."},
+{f:"Der Kuchen wurde von meiner Oma ___.",o:["backen","gebacken","backt","gebackt"],c:1,de:"Passiv: werden + Partizip II gebacken.",id:"Pasif: werden + Partizip II."},
+{f:"Je mehr ich lerne, ___ besser verstehe ich.",o:["als","desto","wie","dann"],c:1,de:"je … desto …",id:"je … desto … (semakin … semakin)."},
+{f:"Ich interessiere mich ___ Musik.",o:["an","für","auf","über"],c:1,de:"sich interessieren für + Akkusativ.",id:"sich interessieren für + akusatif."},
+{f:"Wir treffen uns ___ Montag.",o:["am","im","um","an"],c:0,de:"Wochentage mit am.",id:"Hari pakai am."},
+{f:"Sie arbeitet ___ einem Krankenhaus.",o:["in","auf","an","über"],c:0,de:"Ort: in einem Krankenhaus (Dativ).",id:"Tempat: in einem Krankenhaus."},
+{f:"Das ist ___ interessanteste Buch von allen.",o:["der","die","das","den"],c:2,de:"Superlativ + Neutrum: das.",id:"Superlatif + neutrum: das."},
+{f:"Ich wohne gern hier, ___ ich die Stadt liebe.",o:["weil","obwohl","damit","trotzdem"],c:0,de:"weil = Grund (Verb am Ende).",id:"weil = alasan."},
+{f:"___ du mir bitte helfen?",o:["Kannst","Könntest","Konntest","Kannten"],c:1,de:"Höfliche Bitte: Könntest.",id:"Permintaan sopan: Könntest."},
+{f:"Er fährt ___ dem Bus zur Arbeit.",o:["mit","bei","von","zu"],c:0,de:"Verkehrsmittel: mit dem Bus.",id:"mit dem Bus."},
+{f:"Ich habe heute ___ Hunger.",o:["kein","keine","keinen","keiner"],c:2,de:"der Hunger, Akkusativ: keinen.",id:"der Hunger, akusatif: keinen."},
+{f:"Das Gegenteil von billig ist ___.",o:["günstig","teuer","preiswert","praktisch"],c:1,de:"billig ↔ teuer.",id:"billig ↔ teuer (mahal)."},
+{f:"Ein Synonym für anfangen ist ___.",o:["beenden","beginnen","aufhören","schließen"],c:1,de:"anfangen = beginnen.",id:"anfangen = beginnen."},
+{f:"___ des schlechten Wetters bleiben wir zu Hause.",o:["Wegen","Während","Statt","Ohne"],c:0,de:"wegen = Grund (+ Genitiv).",id:"wegen = alasan (+ genitif)."},
+{f:"Ich habe gestern einen Film ___.",o:["gesehen","sehen","sah","gesieht"],c:0,de:"Perfekt: haben + gesehen.",id:"Perfekt: haben + gesehen."},
+{f:"Wenn du lernst, ___ du die Prüfung.",o:["bestehen","bestehst","bestanden","besteht"],c:1,de:"du → -st: bestehst.",id:"du → -st: bestehst."},
+{f:"Das Auto, ___ ich gekauft habe, ist rot.",o:["der","die","das","dem"],c:2,de:"Relativpronomen Neutrum Akkusativ: das.",id:"Relatif neutrum akusatif: das."},
+{f:"Ich bringe das Buch mit, ___ du es lesen kannst.",o:["weil","damit","obwohl","denn"],c:1,de:"damit = Zweck/Ziel.",id:"damit = tujuan."},
+{f:"Meine Schwester ist ___ als ich.",o:["groß","größer","am größten","die größte"],c:1,de:"Komparativ + als.",id:"Komparatif + als."},
+{f:"Wo kauft man frisches Brot?",o:["in der Apotheke","in der Bäckerei","in der Metzgerei","in der Bibliothek"],c:1,de:"Brot → Bäckerei.",id:"Roti → Bäckerei."},
+{f:"Ich ___ gestern krank.",o:["bin","war","bist","gewesen"],c:1,de:"Präteritum sein (ich): war.",id:"Präteritum sein: war."},
+{f:"Ich lerne Deutsch, ___ in Deutschland zu arbeiten.",o:["für","um","damit","zu"],c:1,de:"um … zu + Infinitiv = Ziel.",id:"um … zu = tujuan."},
+{f:"___ dem Essen putze ich die Küche.",o:["Nach","Seit","Vor","Bei"],c:0,de:"nach dem Essen = danach.",id:"nach = setelah."},
+{f:"Ich trinke gern ___ Kaffee.",o:["schwarz","schwarze","schwarzen","schwarzer"],c:2,de:"Akk. maskulin ohne Artikel: schwarzen.",id:"Akusatif maskulin tanpa artikel: schwarzen."},
+{f:"Beeil dich, wir müssen ___ beeilen!",o:["mich","uns","sich","euch"],c:1,de:"wir → uns.",id:"wir → uns."},
+{f:"pünktlich bedeutet ___.",o:["zu spät","zur richtigen Zeit","sehr früh","nie"],c:1,de:"pünktlich = zur richtigen Zeit.",id:"pünktlich = tepat waktu."},
+{f:"Können Sie sagen, ___ der Bahnhof ist?",o:["wo","wohin","woher","wann"],c:0,de:"Indirekte Frage nach Ort: wo.",id:"Pertanyaan tempat: wo."},
+{f:"Ich habe Angst ___ Spinnen.",o:["von","vor","über","an"],c:1,de:"Angst haben vor + Dativ.",id:"Angst vor + datif."},
+{f:"Er kam nicht, ___ er krank war.",o:["weil","obwohl","damit","wenn"],c:0,de:"Grund: weil.",id:"Alasan: weil."},
+{f:"Heute ist es schöner ___ gestern.",o:["wie","als","wenn","dass"],c:1,de:"Komparativ-Vergleich mit als.",id:"Komparatif: als."},
+{f:"Ich hänge das Bild ___ die Wand.",o:["an","auf","in","über"],c:0,de:"Wechselpräp + Akk (Richtung): an.",id:"Wechselpräp + akusatif (arah): an."},
+{f:"Das Bild hängt ___ der Wand.",o:["an","auf","in","über"],c:0,de:"Wechselpräp + Dativ (Ort): an.",id:"Wechselpräp + datif (lokasi): an."},
+{f:"Sie spricht nicht nur Englisch, ___ auch Französisch.",o:["aber","sondern","doch","denn"],c:1,de:"nicht nur … sondern auch.",id:"nicht nur … sondern auch."},
+{f:"___ ich nach Hause kam, klingelte das Telefon.",o:["Als","Wenn","Wann","Ob"],c:0,de:"Als = einmalig in der Vergangenheit.",id:"Als = sekali di masa lalu."},
+{f:"Immer ___ ich Zeit habe, lese ich.",o:["als","wenn","wann","während"],c:1,de:"wenn = wiederholt.",id:"wenn = berulang."},
+{f:"Ich weiß nicht, ___ er kommt.",o:["ob","dass","wenn","was"],c:0,de:"ob bei Ja/Nein-Fragen.",id:"ob = ya/tidak."},
+{f:"Ich hoffe, ___ du gesund wirst.",o:["ob","dass","wenn","weil"],c:1,de:"dass-Satz nach hoffen.",id:"klausa dass."},
+{f:"Das ist das Auto ___ Vaters.",o:["mein","meines","meinem","meiner"],c:1,de:"Genitiv: meines Vaters.",id:"Genitif: meines Vaters."},
+{f:"Du musst nicht kommen bedeutet:",o:["Es ist verboten.","Es ist nicht nötig.","Du sollst kommen.","Du darfst nicht."],c:1,de:"müssen + nicht = keine Notwendigkeit.",id:"müssen + nicht = tidak perlu."},
+{f:"Morgen ___ es regnen.",o:["wird","werden","wirst","würde"],c:0,de:"Futur I: wird + Infinitiv.",id:"Futur I: wird."},
+{f:"Nachdem ich gegessen ___, ging ich spazieren.",o:["habe","hatte","bin","war"],c:1,de:"nachdem + Plusquamperfekt.",id:"nachdem + Plusquamperfekt."},
+{f:"Ich denke oft ___ meine Familie.",o:["an","auf","über","für"],c:0,de:"denken an + Akkusativ.",id:"denken an + akusatif."},
+{f:"Wir warten ___ den Bus.",o:["an","auf","über","für"],c:1,de:"warten auf + Akkusativ.",id:"warten auf + akusatif."},
+{f:"Ich habe einen ___ Hund.",o:["klein","kleine","kleinen","kleiner"],c:2,de:"Akk. maskulin, unbest. Artikel: kleinen.",id:"Akusatif maskulin: kleinen."},
+{f:"Die ___ Frau ist meine Lehrerin.",o:["nett","nette","netten","netter"],c:1,de:"Nom. feminin, best. Artikel: nette.",id:"Nominatif feminin: nette."},
+{f:"Ich gebe ___ das Buch.",o:["ihn","ihm","er","sein"],c:1,de:"Personalpronomen Dativ: ihm.",id:"Pronomina datif: ihm."},
+{f:"Ich sehe ___ jeden Tag.",o:["er","ihn","ihm","sein"],c:1,de:"Personalpronomen Akkusativ: ihn.",id:"Pronomina akusatif: ihn."},
+{f:"___ bitte leise!",o:["Sei","Bist","Sein","Seist"],c:0,de:"Imperativ von sein (du): Sei!",id:"Imperatif sein: Sei!"},
+{f:"Dieses Buch ist ___ als das andere.",o:["guter","besser","gutter","am besten"],c:1,de:"gut → besser.",id:"gut → besser."},
+{f:"Im Winter sind die Tage ___.",o:["kürzer","am kürzesten","kurz","die kürzeste"],c:1,de:"Superlativ Prädikat: am kürzesten.",id:"Superlatif: am kürzesten."},
+{f:"Es war spät, ___ bin ich gegangen.",o:["deshalb","obwohl","weil","damit"],c:0,de:"deshalb = Folge.",id:"deshalb = akibat."},
+{f:"Ich nehme einen Schirm mit, ___ es regnet.",o:["wenn","als","ob","damit"],c:0,de:"wenn = Bedingung.",id:"wenn = syarat."},
+{f:"Ich habe mit dem ___ gesprochen.",o:["Student","Studenten","Students","Studentem"],c:1,de:"n-Deklination: dem Studenten.",id:"Deklinasi-n: dem Studenten."},
+{f:"Sie hat sich ___ ihren Bruder geärgert.",o:["an","auf","über","für"],c:2,de:"sich ärgern über + Akkusativ.",id:"sich ärgern über + akusatif."},
+{f:"Wir haben ___ lange nicht gesehen.",o:["uns","sich","euch","mich"],c:0,de:"Reflexiv wir: uns.",id:"Refleksif wir: uns."},
+{f:"Ich bin ___ 2020 in Deutschland.",o:["seit","vor","ab","bis"],c:0,de:"seit = von damals bis jetzt.",id:"seit = sejak."},
+{f:"Wir fahren ___ Italien.",o:["nach","in","zu","an"],c:0,de:"nach + Land ohne Artikel.",id:"nach + negara tanpa artikel."},
+{f:"Ich gehe ___ Arzt.",o:["zum","zur","nach","in"],c:0,de:"zu dem = zum Arzt.",id:"zu dem = zum Arzt."},
+{f:"sich beeilen bedeutet ___.",o:["langsam gehen","schnell machen","warten","schlafen"],c:1,de:"sich beeilen = schnell machen.",id:"sich beeilen = bergegas."},
+{f:"Das Gegenteil von laut ist ___.",o:["hell","leise","schnell","kalt"],c:1,de:"laut ↔ leise.",id:"laut ↔ leise (pelan)."},
+{f:"Wo bekommt man Medikamente?",o:["in der Bäckerei","in der Apotheke","in der Post","in der Bank"],c:1,de:"Medikamente → Apotheke.",id:"Obat → Apotheke."},
+{f:"Wer in der Schule unterrichtet, ist ___.",o:["Arzt","Lehrer","Koch","Fahrer"],c:1,de:"unterrichten → Lehrer/-in.",id:"mengajar → guru."},
+{f:"Wofür braucht man eine Bewerbung?",o:["zum Kochen","für die Jobsuche","zum Reisen","beim Sport"],c:1,de:"Bewerbung = Jobsuche.",id:"Bewerbung = cari kerja."},
+{f:"Der Zug fährt um 8 Uhr ___.",o:["ab","an","auf","aus"],c:0,de:"abfahren → fährt ab.",id:"abfahren → fährt ab."},
+{f:"Ich ___ gern ein Glas Wasser.",o:["habe","hätte","hatte","haben"],c:1,de:"Höflicher Wunsch: ich hätte gern.",id:"Permintaan sopan: ich hätte gern."},
+{f:"Das Haus ___ 1990 gebaut.",o:["wird","wurde","ist","hat"],c:1,de:"Passiv Präteritum: wurde.",id:"Pasif lampau: wurde."},
+{f:"Das ist die Frau, ___ ich geholfen habe.",o:["die","der","den","dem"],c:1,de:"helfen + Dativ → der (fem).",id:"helfen + datif → der."},
+{f:"Ich habe viel gelernt. ___ war die Prüfung schwer.",o:["Deshalb","Trotzdem","Darum","Außerdem"],c:1,de:"Trotzdem = Gegensatz.",id:"Trotzdem = meskipun begitu."},
+{f:"Ich trinke weder Kaffee ___ Tee.",o:["noch","oder","und","als"],c:0,de:"weder … noch.",id:"weder … noch."},
+{f:"Sie träumt ___ einer Weltreise.",o:["von","auf","an","über"],c:0,de:"träumen von + Dativ.",id:"träumen von + datif."},
+{f:"Ich gehe ___ den Park spazieren.",o:["in","im","an","auf"],c:0,de:"in + Akk (Richtung): in den Park.",id:"in + akusatif (arah)."},
+{f:"Als Kind ___ ich nicht schwimmen.",o:["kann","konnte","könnte","gekonnt"],c:1,de:"Modalverb Präteritum: konnte.",id:"Modal lampau: konnte."},
+{f:"Wenn man krank ist, geht man zum ___.",o:["Friseur","Arzt","Bäcker","Kellner"],c:1,de:"krank → Arzt.",id:"sakit → dokter."},
+{f:"Den Koffer ___ man vor der Reise.",o:["packen","kochen","putzen","mieten"],c:0,de:"Koffer packen.",id:"Koffer packen = mengemas koper."},
+{f:"Ich brauche ein ___ Handy.",o:["neu","neue","neues","neuen"],c:2,de:"Akk. neutrum, unbest.: neues.",id:"Akusatif neutrum: neues."},
+{f:"Er fragt, ___ ich Zeit habe.",o:["dass","ob","wenn","weil"],c:1,de:"Indirekte Ja/Nein-Frage: ob.",id:"Pertanyaan ya/tidak: ob."},
+{f:"Ich war müde, ___ ich bin noch ausgegangen.",o:["aber","weil","damit","deshalb"],c:0,de:"aber = Gegensatz.",id:"aber = tetapi."},
+{f:"Das Buch liegt ___ dem Tisch.",o:["auf","an","in","über"],c:0,de:"Wechselpräp + Dativ: auf dem Tisch.",id:"Wechselpräp + datif: auf dem Tisch."},
+{f:"Ich lege das Buch ___ den Tisch.",o:["auf","an","in","über"],c:0,de:"Wechselpräp + Akk: auf den Tisch.",id:"Wechselpräp + akusatif: auf den Tisch."},
+{f:"Das Auto steht ___ dem Haus.",o:["vor","für","um","ab"],c:0,de:"vor + Dativ (Ort).",id:"vor + datif (di depan)."},
+{f:"Ich erinnere mich ___ den Urlaub.",o:["an","auf","über","von"],c:0,de:"sich erinnern an + Akkusativ.",id:"sich erinnern an + akusatif (mengingat)."},
+{f:"Sie hat ___ der Prüfung teilgenommen.",o:["an","auf","in","bei"],c:0,de:"teilnehmen an + Dativ.",id:"teilnehmen an + datif (ikut)."},
+{f:"Wir sprechen ___ das Wetter.",o:["an","auf","über","von"],c:2,de:"sprechen über + Akkusativ.",id:"sprechen über + akusatif."},
+{f:"Ich gratuliere dir ___ Geburtstag.",o:["zum","für","an","auf"],c:0,de:"gratulieren zu: zum Geburtstag.",id:"gratulieren zu: zum Geburtstag."},
+{f:"___ der Arbeit telefoniere ich nicht.",o:["Während","Wegen","Trotz","Statt"],c:0,de:"während + Genitiv (Zeit).",id:"während + genitif (selama)."},
+{f:"___ des Regens spielten die Kinder draußen.",o:["Wegen","Trotz","Während","Innerhalb"],c:1,de:"trotz = unerwarteter Gegensatz.",id:"trotz = meskipun."},
+{f:"Es ist wichtig, viel ___.",o:["üben","zu üben","geübt","übt"],c:1,de:"Infinitiv mit zu: zu üben.",id:"Infinitif dengan zu: zu üben."},
+{f:"Beeil dich, ___ kommst du zu spät.",o:["sonst","deshalb","trotzdem","damit"],c:0,de:"sonst = andernfalls.",id:"sonst = kalau tidak."},
+{f:"Du kannst entweder Tee ___ Kaffee haben.",o:["oder","noch","und","als"],c:0,de:"entweder … oder.",id:"entweder … oder."},
+{f:"Hier ___ man nicht rauchen.",o:["darf","muss","kann","will"],c:0,de:"dürfen + nicht = Verbot.",id:"dürfen + nicht = larangan."},
+{f:"Du solltest mehr schlafen ist ___.",o:["ein Befehl","ein Rat","ein Verbot","eine Erlaubnis"],c:1,de:"sollte = Empfehlung/Rat.",id:"sollte = saran/nasihat."},
+{f:"Ich ___ nach Berlin gefahren.",o:["habe","bin","war","ist"],c:1,de:"Bewegung: Perfekt mit sein.",id:"Gerakan: Perfekt dengan sein."},
+{f:"Sie ___ den ganzen Tag gearbeitet.",o:["hat","ist","war","hatte"],c:0,de:"Perfekt mit haben: hat gearbeitet.",id:"Perfekt dengan haben."},
+{f:"Ich freue mich ___ dein Geschenk.",o:["an","auf","über","für"],c:2,de:"sich freuen über = etwas Gegenwärtiges.",id:"sich freuen über = sesuatu yang ada sekarang."},
+{f:"Ich helfe dem ___ Mann.",o:["alt","alte","alten","alter"],c:2,de:"Dativ maskulin, best. Artikel: alten.",id:"Datif maskulin: alten."},
+{f:"Ein Kind, viele ___.",o:["Kinds","Kinder","Kindes","Kinden"],c:1,de:"Plural: die Kinder.",id:"Jamak: die Kinder."},
+{f:"Ich habe das ___ gewusst.",o:["kein","nicht","nichts","nie"],c:1,de:"Verb-Negation: nicht.",id:"Negasi verba: nicht."},
+{f:"Wer Briefe bringt, ist der ___.",o:["Polizist","Briefträger","Bäcker","Kellner"],c:1,de:"Briefe → Briefträger.",id:"surat → tukang pos."},
+{f:"Das Gegenteil von anfangen ist ___.",o:["beginnen","aufhören","starten","machen"],c:1,de:"anfangen ↔ aufhören.",id:"anfangen ↔ aufhören (berhenti)."},
+{f:"Die Verspätung passt zu ___.",o:["Essen","Zug","Wetter","Geld"],c:1,de:"Verspätung: z.B. der Zug.",id:"Verspätung: mis. kereta."},
+{f:"Geld zur Bank bringen heißt ___.",o:["einzahlen","abheben","ausgeben","wechseln"],c:0,de:"einzahlen = Geld einbringen.",id:"einzahlen = menyetor uang."},
+{f:"Das Gegenteil von voll ist ___.",o:["leer","schwer","hart","kalt"],c:0,de:"voll ↔ leer.",id:"voll ↔ leer (kosong)."},
+{f:"___ ich frühstücke, lese ich Zeitung.",o:["Während","Bevor","Nachdem","Bis"],c:0,de:"während = gleichzeitig.",id:"während = bersamaan."},
+{f:"___ du gehst, ruf mich an.",o:["Bevor","Nachdem","Während","Seit"],c:0,de:"bevor = vorher.",id:"bevor = sebelum."},
+{f:"Er ist nicht da. Er ___ wohl krank sein.",o:["wird","ist","war","hat"],c:0,de:"Futur für Vermutung: wird.",id:"Futur untuk dugaan: wird."},
+{f:"Das Formular ___ ausgefüllt werden.",o:["muss","wird","ist","hat"],c:0,de:"Passiv mit Modalverb: muss … werden.",id:"Pasif + modal: muss … werden."},
+{f:"___ hilft dem Touristen. (der Junge)",o:["Der Junge","Den Jungen","Dem Jungen","Des Jungen"],c:0,de:"Subjekt Nominativ: Der Junge.",id:"Subjek nominatif: Der Junge."},
+{f:"Das Auto gehört ___.",o:["ich","mich","mir","mein"],c:2,de:"gehören + Dativ: mir.",id:"gehören + datif: mir."},
+{f:"Ich warte hier ___ dich.",o:["auf","an","für","über"],c:0,de:"warten auf + Akkusativ.",id:"warten auf + akusatif."},
+{f:"kündigen heißt einen Vertrag ___.",o:["anfangen","beenden","kaufen","mieten"],c:1,de:"kündigen = beenden.",id:"kündigen = mengakhiri."},
+{f:"viel → mehr → am ___.",o:["meisten","vielsten","mehrsten","meistens"],c:0,de:"Superlativ von viel: am meisten.",id:"Superlatif viel: am meisten."},
+{f:"Ich nehme die Jacke mit, ___ es kalt wird.",o:["falls","obwohl","damit","sondern"],c:0,de:"falls = wenn (Bedingung).",id:"falls = jika (syarat)."},
+{f:"Wo übernachtet man auf Reisen?",o:["im Büro","im Hotel","in der Schule","im Geschäft"],c:1,de:"übernachten → Hotel.",id:"menginap → hotel."},
+{f:"Das Gegenteil von gesund ist ___.",o:["müde","krank","stark","alt"],c:1,de:"gesund ↔ krank.",id:"gesund ↔ krank (sakit)."},
+{f:"Ich ___ gern nach Japan reisen.",o:["werde","würde","wurde","will"],c:1,de:"Höflicher Wunsch: würde gern.",id:"Keinginan sopan: würde gern."},
+{f:"Man bewirbt sich um eine ___.",o:["Stelle","Reise","Mahlzeit","Sprache"],c:0,de:"sich bewerben um eine Stelle.",id:"melamar untuk pekerjaan (Stelle)."},
+{f:"Ich rufe dich morgen ___.",o:["an","auf","ab","aus"],c:0,de:"anrufen → rufe … an.",id:"anrufen → rufe … an."}
+];
+
+/* =================== LESEN (10) =================== */
+var LESEN=[
+{titel:"E-Mail von Tom",text:"Liebe Anna, wie geht es dir? Ich schreibe dir aus Hamburg, wo ich seit zwei Wochen ein Praktikum mache. Die Arbeit gefällt mir sehr gut, aber die Wohnungssuche war ziemlich schwierig. Zum Glück habe ich jetzt ein kleines Zimmer in der Nähe vom Büro gefunden. Am Wochenende möchte ich endlich die Stadt erkunden. Hast du nicht erzählt, dass deine Schwester auch in Hamburg wohnt? Vielleicht könnten wir uns alle einmal treffen. Schreib mir bald! Liebe Grüße, Tom",
+fragen:[{f:"Warum ist Tom in Hamburg?",o:["Urlaub","ein Praktikum","ein Studium"],c:1,de:"… ein Praktikum mache.",id:"… magang."},{f:"Was war schwierig?",o:["die Arbeit","die Wohnungssuche","das Wetter"],c:1,de:"die Wohnungssuche.",id:"mencari tempat tinggal."},{f:"Was möchte Tom am Wochenende tun?",o:["arbeiten","die Stadt anschauen","heimfahren"],c:1,de:"die Stadt erkunden.",id:"menjelajahi kota."},{f:"Was schlägt Tom vor?",o:["ein Treffen","eine Reise","einen Umzug"],c:0,de:"ein Treffen.",id:"pertemuan."}]},
+{titel:"Anzeige: Sprachschule Lingua",text:"Sprachschule Lingua – Deutschkurse für alle Niveaus! Unsere Abendkurse beginnen jeden Monat neu. Der B1-Kurs findet montags und mittwochs von 18 bis 20 Uhr statt und kostet 240 Euro für acht Wochen. Vor der Anmeldung machen alle Teilnehmenden einen kurzen Einstufungstest – online und kostenlos. Die Kursräume liegen sehr zentral, nur fünf Minuten vom Hauptbahnhof entfernt. Bitte melden Sie sich bis zum 15. des Monats an.",
+fragen:[{f:"Wann findet der Kurs statt?",o:["jeden Tag","montags und mittwochs abends","nur am Wochenende"],c:1,de:"montags und mittwochs 18–20 Uhr.",id:"Senin & Rabu malam."},{f:"Was kostet der Kurs?",o:["180 Euro","240 Euro","300 Euro"],c:1,de:"240 Euro.",id:"240 Euro."},{f:"Was macht man vorher?",o:["bezahlen","einen Einstufungstest","anrufen"],c:1,de:"Einstufungstest online.",id:"tes penempatan online."},{f:"Wo liegen die Räume?",o:["am Stadtrand","nahe am Hauptbahnhof","neben einer Schule"],c:1,de:"5 Minuten vom Hauptbahnhof.",id:"dekat stasiun."}]},
+{titel:"Forum: Problem mit dem Nachbarn",text:"Hallo zusammen, ich habe ein Problem mit meinem Nachbarn. Er hört fast jede Nacht laute Musik, und ich kann deshalb kaum schlafen. Ich habe schon zweimal höflich mit ihm gesprochen, aber leider hat sich nichts geändert. Soll ich jetzt mit dem Vermieter reden oder lieber noch warten? Eigentlich möchte ich keinen Streit, aber so kann es nicht weitergehen. Habt ihr Tipps für mich? Danke im Voraus, Murat",
+fragen:[{f:"Was ist das Problem?",o:["die Miete","der laute Nachbar","kein Internet"],c:1,de:"laute Musik in der Nacht.",id:"tetangga berisik."},{f:"Was hat Murat schon gemacht?",o:["den Vermieter angerufen","mit dem Nachbarn gesprochen","die Polizei gerufen"],c:1,de:"mit dem Nachbarn gesprochen.",id:"bicara dengan tetangga."},{f:"Was möchte er vermeiden?",o:["einen Streit","den Umzug","die Miete"],c:0,de:"keinen Streit.",id:"tidak mau ribut."},{f:"Worum bittet er?",o:["um Geld","um Tipps","um eine Wohnung"],c:1,de:"um Tipps.",id:"minta saran."}]},
+{titel:"Postkarte aus den Bergen",text:"Liebe Familie, viele Grüße aus den Bergen! Wir sind seit drei Tagen hier und das Wetter ist herrlich. Jeden Morgen wandern wir, und nachmittags entspannen wir am See. Gestern haben wir sogar ein kleines Reh gesehen. Das Hotel ist einfach, aber sehr gemütlich, und das Frühstück schmeckt fantastisch. Leider müssen wir schon am Sonntag zurückfahren. Wir vermissen euch! Bis bald, Klara und Paul",
+fragen:[{f:"Wo sind sie?",o:["am Meer","in den Bergen","in der Stadt"],c:1,de:"in den Bergen.",id:"di pegunungan."},{f:"Was machen sie morgens?",o:["schwimmen","wandern","schlafen"],c:1,de:"wandern.",id:"mendaki."},{f:"Wie ist das Hotel?",o:["teuer","einfach, aber gemütlich","laut"],c:1,de:"einfach, aber gemütlich.",id:"sederhana tapi nyaman."},{f:"Wann fahren sie zurück?",o:["am Freitag","am Samstag","am Sonntag"],c:2,de:"am Sonntag.",id:"hari Minggu."}]},
+{titel:"Stellenanzeige: Café Sonnenschein",text:"Café Sonnenschein sucht ab sofort eine freundliche Bedienung in Teilzeit. Sie servieren Getränke und Speisen, kassieren und kümmern sich um die Gäste. Erfahrung ist nicht nötig, denn wir arbeiten Sie gründlich ein. Wichtig sind gute Deutschkenntnisse und Freude am Kontakt mit Menschen. Die Arbeitszeiten sind nachmittags und am Wochenende. Wir bieten ein nettes Team und faire Bezahlung. Bitte senden Sie Ihre Bewerbung per E-Mail.",
+fragen:[{f:"Welche Stelle wird gesucht?",o:["Köchin","Bedienung","Reinigungskraft"],c:1,de:"eine Bedienung.",id:"pelayan."},{f:"Braucht man Erfahrung?",o:["ja, viel","nein","nur ein Praktikum"],c:1,de:"nicht nötig.",id:"tidak perlu."},{f:"Wann arbeitet man?",o:["morgens","nachmittags und am Wochenende","nur montags"],c:1,de:"nachmittags & Wochenende.",id:"sore & akhir pekan."},{f:"Wie bewirbt man sich?",o:["per Telefon","per E-Mail","persönlich"],c:1,de:"per E-Mail.",id:"lewat email."}]},
+{titel:"Hausordnung",text:"Liebe Mieterinnen und Mieter, bitte beachten Sie die folgenden Regeln. Von 22 Uhr bis 7 Uhr gilt die Nachtruhe – vermeiden Sie laute Geräusche. Den Müll trennen Sie bitte; die gelbe Tonne ist nur für Verpackungen. Das Treppenhaus muss frei bleiben, stellen Sie dort keine Fahrräder ab. Bei Fragen wenden Sie sich an den Hausmeister, Herrn Klein. Vielen Dank, die Hausverwaltung",
+fragen:[{f:"Wann ist Nachtruhe?",o:["20–6 Uhr","22–7 Uhr","ganztags"],c:1,de:"22 bis 7 Uhr.",id:"jam 22–7."},{f:"Was kommt in die gelbe Tonne?",o:["Papier","Verpackungen","Glas"],c:1,de:"Verpackungen.",id:"kemasan."},{f:"Was darf nicht im Treppenhaus stehen?",o:["Pflanzen","Fahrräder","Schuhe"],c:1,de:"keine Fahrräder.",id:"tidak boleh sepeda."},{f:"An wen wendet man sich?",o:["an die Polizei","an den Hausmeister","an die Nachbarn"],c:1,de:"an den Hausmeister.",id:"ke penjaga gedung."}]},
+{titel:"Blog: Mein Umzug nach München",text:"Vor einem Monat bin ich nach München gezogen, und ehrlich gesagt war es am Anfang nicht leicht. Die Mieten sind hier sehr hoch, deshalb wohne ich in einer WG mit zwei netten Mitbewohnern. Was mir besonders gefällt, ist das gute öffentliche Verkehrsnetz – ich brauche kein Auto. Am Wochenende fahre ich oft mit dem Zug an einen See in der Nähe. Nur das Wetter ist manchmal nass. Trotzdem fühle ich mich hier inzwischen richtig wohl.",
+fragen:[{f:"Wie wohnt die Person?",o:["allein","in einer WG","bei der Familie"],c:1,de:"in einer WG.",id:"di rumah berbagi (WG)."},{f:"Warum eine WG?",o:["sie ist gemütlich","die Mieten sind hoch","sie ist groß"],c:1,de:"Mieten sind hoch.",id:"sewa mahal."},{f:"Was gefällt der Person besonders?",o:["das Wetter","der Nahverkehr","die Arbeit"],c:1,de:"das gute Verkehrsnetz.",id:"transportasi umum bagus."},{f:"Was ist manchmal negativ?",o:["das Wetter","die Mitbewohner","der Zug"],c:0,de:"das Wetter ist nass.",id:"cuaca basah."}]},
+{titel:"Programm: Volkshochschule",text:"Die Volkshochschule bietet im Herbst viele neue Kurse an. Im Bereich Sprachen gibt es Deutsch, Englisch und Spanisch. Beliebt ist auch der Kochkurs italienische Küche, der freitagabends stattfindet. Neu im Programm ist ein Fotokurs für Anfänger am Samstagvormittag. Die Anmeldung ist online oder direkt im Büro möglich. Für Studierende und Rentner gibt es einen Rabatt von zwanzig Prozent. Die Plätze sind begrenzt, melden Sie sich früh an.",
+fragen:[{f:"Wann ist der Kochkurs?",o:["samstags","freitagabends","montags"],c:1,de:"freitagabends.",id:"Jumat malam."},{f:"Was ist neu im Programm?",o:["ein Sprachkurs","ein Fotokurs","ein Tanzkurs"],c:1,de:"ein Fotokurs.",id:"kursus foto."},{f:"Wer bekommt Rabatt?",o:["alle","Studierende und Rentner","nur Kinder"],c:1,de:"Studierende und Rentner.",id:"mahasiswa & pensiunan."},{f:"Was rät der Text?",o:["später kommen","sich früh anmelden","online bezahlen"],c:1,de:"früh anmelden (begrenzte Plätze).",id:"daftar lebih awal."}]},
+{titel:"Kleinanzeige: WG-Zimmer frei",text:"Schönes, helles Zimmer in einer ruhigen 3er-WG ab dem 1. März frei. Das Zimmer ist 18 Quadratmeter groß und teilmöbliert, also mit Bett und Schrank. Die Miete beträgt 420 Euro inklusive Nebenkosten. Wir sind zwei Studenten und suchen jemanden, der ordentlich ist und gern kocht. Haustiere sind leider nicht erlaubt. Bei Interesse schreib uns einfach eine kurze Nachricht über die Plattform. Wir freuen uns auf dich!",
+fragen:[{f:"Ab wann ist das Zimmer frei?",o:["ab 1. Februar","ab 1. März","sofort"],c:1,de:"ab dem 1. März.",id:"mulai 1 Maret."},{f:"Was kostet die Miete?",o:["320 Euro","420 Euro","520 Euro"],c:1,de:"420 Euro inkl. Nebenkosten.",id:"420 Euro termasuk biaya."},{f:"Was ist im Zimmer schon da?",o:["nichts","Bett und Schrank","komplett möbliert"],c:1,de:"teilmöbliert: Bett und Schrank.",id:"ranjang & lemari."},{f:"Was ist nicht erlaubt?",o:["Kochen","Haustiere","Besuch"],c:1,de:"keine Haustiere.",id:"tidak boleh hewan."}]},
+{titel:"Stadtnachricht: Neue Leihräder",text:"Ab nächster Woche gibt es in unserer Stadt ein neues Fahrradverleihsystem. An über fünfzig Stationen kann man Räder ausleihen und an einer beliebigen anderen Station wieder abgeben. Die erste halbe Stunde ist kostenlos, danach kostet jede weitere Stunde einen Euro. Man braucht nur eine App auf dem Handy. Die Stadt hofft, dass dadurch weniger Autos in der Innenstadt fahren. Vor allem für kurze Wege ist das Angebot ideal.",
+fragen:[{f:"Was ist neu in der Stadt?",o:["Busse","Leihräder","ein Parkhaus"],c:1,de:"ein Fahrradverleihsystem.",id:"sistem sewa sepeda."},{f:"Was kostet die erste halbe Stunde?",o:["einen Euro","nichts","zwei Euro"],c:1,de:"kostenlos.",id:"gratis."},{f:"Was braucht man?",o:["eine Karte","eine App","Bargeld"],c:1,de:"eine App auf dem Handy.",id:"aplikasi di HP."},{f:"Was hofft die Stadt?",o:["mehr Autos","weniger Autos","mehr Touristen"],c:1,de:"weniger Autos in der Innenstadt.",id:"lebih sedikit mobil."}]}
+];
+
+/* =================== HÖREN (10) =================== */
+var HOEREN=[
+{typ:"Durchsage am Bahnhof",skript:"Sehr geehrte Fahrgäste, der Zug nach München, planmäßige Abfahrt vierzehn Uhr zwanzig, hat heute etwa fünfzehn Minuten Verspätung. Grund ist eine technische Störung. Der Zug fährt heute nicht von Gleis drei, sondern von Gleis sieben ab. Reisende mit Anschlusszügen bitten wir, sich am Informationsschalter zu melden. Wir danken für Ihr Verständnis.",
+fragen:[{f:"Wohin fährt der Zug?",o:["nach Berlin","nach München","nach Hamburg"],c:1,de:"nach München.",id:"ke München."},{f:"Wie viel Verspätung?",o:["5 Minuten","15 Minuten","50 Minuten"],c:1,de:"fünfzehn Minuten.",id:"15 menit."},{f:"Von welchem Gleis?",o:["Gleis 3","Gleis 7","Gleis 17"],c:1,de:"Gleis sieben.",id:"peron 7."},{f:"Was sollen Reisende mit Anschluss tun?",o:["warten","zum Informationsschalter gehen","aussteigen"],c:1,de:"zum Informationsschalter.",id:"ke loket informasi."}]},
+{typ:"Nachricht auf der Mailbox",skript:"Hallo Lisa, hier ist Sandra. Du, ich kann heute Abend leider nicht mit ins Kino kommen, weil ich noch arbeiten muss. Es tut mir wirklich leid. Können wir vielleicht morgen zusammen essen gehen? Ruf mich kurz zurück. Ach ja, meine Telefonnummer hat sich übrigens geändert. Bis bald, tschüss!",
+fragen:[{f:"Wer spricht?",o:["Lisa","Sandra","eine Kollegin"],c:1,de:"Sandra.",id:"Sandra."},{f:"Warum nicht ins Kino?",o:["sie ist krank","sie muss arbeiten","keine Lust"],c:1,de:"sie muss arbeiten.",id:"harus bekerja."},{f:"Was schlägt sie vor?",o:["Kino","essen gehen","spazieren"],c:1,de:"essen gehen.",id:"makan bersama."},{f:"Was hat sich geändert?",o:["die Adresse","die Telefonnummer","der Name"],c:1,de:"die Telefonnummer.",id:"nomor telepon."}]},
+{typ:"Wetterbericht im Radio",skript:"Und nun das Wetter für morgen. Am Vormittag bleibt es bewölkt, aber meistens trocken. Am Nachmittag ziehen von Westen Regenwolken auf, im Süden kann es ein Gewitter geben. Die Temperaturen liegen zwischen zwölf und siebzehn Grad. Am Abend wird es kühler. Wer rausgeht, sollte einen Regenschirm und eine warme Jacke mitnehmen.",
+fragen:[{f:"Wetter am Vormittag?",o:["sonnig","bewölkt, aber trocken","sehr regnerisch"],c:1,de:"bewölkt, trocken.",id:"berawan, kering."},{f:"Was passiert nachmittags?",o:["es schneit","es regnet","es wird heiß"],c:1,de:"Regenwolken.",id:"hujan."},{f:"Wie warm wird es?",o:["2–7 Grad","12–17 Grad","20–25 Grad"],c:1,de:"12–17 Grad.",id:"12–17 derajat."},{f:"Was mitnehmen?",o:["Sonnenbrille","Regenschirm und Jacke","nichts"],c:1,de:"Schirm und Jacke.",id:"payung & jaket."}]},
+{typ:"Anrufbeantworter der Arztpraxis",skript:"Guten Tag, Sie haben die Praxis Dr. Wagner erreicht. Unsere Sprechzeiten sind montags bis freitags von acht bis zwölf Uhr und dienstags zusätzlich von vierzehn bis achtzehn Uhr. Am Mittwochnachmittag ist die Praxis geschlossen. Für einen Termin rufen Sie während der Sprechzeiten an oder buchen Sie online. In dringenden Notfällen wählen Sie die einhundertzwölf.",
+fragen:[{f:"Wen hat man erreicht?",o:["ein Krankenhaus","eine Arztpraxis","eine Apotheke"],c:1,de:"die Praxis Dr. Wagner.",id:"praktik dokter."},{f:"Mittwochnachmittag ist die Praxis?",o:["offen","geschlossen","nur vormittags"],c:1,de:"geschlossen.",id:"tutup."},{f:"Wie bekommt man einen Termin?",o:["nur persönlich","anrufen oder online","per Brief"],c:1,de:"anrufen oder online.",id:"telepon/online."},{f:"Notfallnummer?",o:["110","112","116"],c:1,de:"112.",id:"112."}]},
+{typ:"Gespräch im Café",skript:"Guten Tag, was darf es sein? – Ich hätte gern einen Cappuccino und ein Stück Apfelkuchen. – Möchten Sie den Kuchen mit Sahne? – Nein danke, ohne Sahne. – Gern. Hier trinken oder zum Mitnehmen? – Hier, bitte. – In Ordnung, das macht zusammen sechs Euro fünfzig.",
+fragen:[{f:"Was bestellt der Gast?",o:["Tee und Käsekuchen","Cappuccino und Apfelkuchen","Cola und Eis"],c:1,de:"Cappuccino & Apfelkuchen.",id:"Cappuccino & kue apel."},{f:"Mit Sahne?",o:["ja","nein","wenig"],c:1,de:"ohne Sahne.",id:"tanpa krim."},{f:"Wo trinkt der Gast?",o:["zum Mitnehmen","hier","draußen"],c:1,de:"hier.",id:"di tempat."},{f:"Preis?",o:["5,50","6,50","7,50"],c:1,de:"sechs Euro fünfzig.",id:"6,50 Euro."}]},
+{typ:"Durchsage im Supermarkt",skript:"Liebe Kundinnen und Kunden, wir machen Sie auf unser Angebot der Woche aufmerksam: Heute erhalten Sie frische Erdbeeren zum halben Preis. Außerdem finden Sie an Kasse fünf unsere neuen Bio-Säfte. Unser Markt schließt heute bereits um zwanzig Uhr. Wir wünschen Ihnen einen angenehmen Einkauf.",
+fragen:[{f:"Was ist im Angebot?",o:["Äpfel","Erdbeeren","Bananen"],c:1,de:"Erdbeeren.",id:"stroberi."},{f:"Wie viel kosten sie?",o:["doppelt","halber Preis","nichts"],c:1,de:"halber Preis.",id:"setengah harga."},{f:"Wo gibt es die Säfte?",o:["am Eingang","an Kasse fünf","im Lager"],c:1,de:"an Kasse fünf.",id:"di kasir 5."},{f:"Wann schließt der Markt?",o:["18 Uhr","20 Uhr","22 Uhr"],c:1,de:"20 Uhr.",id:"jam 20."}]},
+{typ:"Telefongespräch: Termin",skript:"Praxis Dr. Schmidt, guten Tag. – Guten Tag, ich hätte gern einen Termin für nächste Woche. – Gern, passt Ihnen Dienstag um zehn Uhr? – Dienstag ist leider schlecht, geht es auch Mittwoch? – Mittwoch um vierzehn Uhr wäre frei. – Das passt sehr gut, danke. – Wie ist Ihr Name, bitte? – Müller, Anna Müller. – In Ordnung, Frau Müller, bis Mittwoch.",
+fragen:[{f:"Was möchte die Anruferin?",o:["ein Rezept","einen Termin","ein Medikament"],c:1,de:"einen Termin.",id:"janji temu."},{f:"Welcher Tag passt nicht?",o:["Dienstag","Mittwoch","Donnerstag"],c:0,de:"Dienstag ist schlecht.",id:"Selasa tidak bisa."},{f:"Wann ist der Termin?",o:["Mittwoch 10 Uhr","Mittwoch 14 Uhr","Dienstag 14 Uhr"],c:1,de:"Mittwoch 14 Uhr.",id:"Rabu jam 14."},{f:"Wie heißt die Anruferin?",o:["Frau Schmidt","Frau Müller","Frau Wagner"],c:1,de:"Anna Müller.",id:"Anna Müller."}]},
+{typ:"Wegbeschreibung",skript:"Entschuldigung, wie komme ich zum Stadtmuseum? – Das ist ganz einfach. Gehen Sie hier geradeaus bis zur Ampel. An der Ampel biegen Sie rechts in die Bahnhofstraße ein. Dann gehen Sie etwa fünf Minuten geradeaus. Das Museum ist auf der linken Seite, direkt neben der Bibliothek. Sie können es nicht verfehlen. – Vielen Dank! – Gern geschehen.",
+fragen:[{f:"Wohin will die Person?",o:["zum Bahnhof","zum Stadtmuseum","zur Bibliothek"],c:1,de:"zum Stadtmuseum.",id:"ke museum kota."},{f:"Was macht man an der Ampel?",o:["links","rechts","geradeaus"],c:1,de:"rechts abbiegen.",id:"belok kanan."},{f:"Wie lange geht man dann?",o:["1 Minute","5 Minuten","15 Minuten"],c:1,de:"etwa fünf Minuten.",id:"sekitar 5 menit."},{f:"Was ist neben dem Museum?",o:["ein Kino","die Bibliothek","ein Café"],c:1,de:"die Bibliothek.",id:"perpustakaan."}]},
+{typ:"Ansage im Museum",skript:"Liebe Besucherinnen und Besucher, herzlich willkommen im Naturkundemuseum. Wir möchten Sie darauf hinweisen, dass die Sonderausstellung über Dinosaurier heute zum letzten Mal geöffnet ist. Das Fotografieren ist erlaubt, aber bitte ohne Blitz. Die Cafeteria im Erdgeschoss hat bis siebzehn Uhr geöffnet. Das Museum schließt heute um achtzehn Uhr. Wir wünschen Ihnen einen schönen Besuch.",
+fragen:[{f:"Wo ist man?",o:["im Kino","im Naturkundemuseum","im Theater"],c:1,de:"im Naturkundemuseum.",id:"di museum sejarah alam."},{f:"Was ist mit der Dino-Ausstellung?",o:["neu","heute zum letzten Mal","geschlossen"],c:1,de:"heute zum letzten Mal.",id:"hari terakhir."},{f:"Was ist beim Fotografieren wichtig?",o:["verboten","ohne Blitz","nur mit Erlaubnis"],c:1,de:"ohne Blitz.",id:"tanpa lampu kilat."},{f:"Wann schließt das Museum?",o:["17 Uhr","18 Uhr","20 Uhr"],c:1,de:"18 Uhr.",id:"jam 18."}]},
+{typ:"Einladung am Telefon",skript:"Hi Markus, hier ist Julia. Ich wollte fragen, ob du am Samstag zu meiner kleinen Grillparty kommen möchtest. Wir fangen so gegen sechs Uhr abends an, in meinem Garten. Bring gern jemanden mit, je mehr, desto besser. Fürs Essen ist gesorgt, aber wenn du magst, kannst du etwas zu trinken mitbringen. Sag mir bis Donnerstag Bescheid, ja? Ich freue mich. Tschüss!",
+fragen:[{f:"Wozu lädt Julia ein?",o:["ins Kino","zu einer Grillparty","zum Essen im Restaurant"],c:1,de:"zu einer Grillparty.",id:"pesta barbeku."},{f:"Wann beginnt die Party?",o:["um 4 Uhr","gegen 6 Uhr abends","um 8 Uhr"],c:1,de:"gegen sechs Uhr.",id:"sekitar jam 6 sore."},{f:"Was soll Markus mitbringen?",o:["Essen","etwas zu trinken","nichts"],c:1,de:"etwas zu trinken.",id:"minuman."},{f:"Bis wann soll er Bescheid sagen?",o:["bis Mittwoch","bis Donnerstag","bis Samstag"],c:1,de:"bis Donnerstag.",id:"sampai Kamis."}]}
+];
+
+/* =================== SCHREIBEN (8) =================== */
+var SCHREIBEN=[
+{teil:"Aufgabe 1 · informell (~80 Wörter)",hilfe_id:"Pesan pribadi ke teman.",situation:"Deine Freundin Mia hat dich zu ihrer Geburtstagsfeier eingeladen. Antworte ihr.",stichpunkte:["Bedanke dich und sage, dass du kommst.","Schreibe, was du mitbringen möchtest.","Frage, wann die Feier beginnt."],muster:"Liebe Mia,\nvielen Dank für deine Einladung! Ich freue mich riesig und komme sehr gern zu deiner Feier. Ich würde gern einen Schokokuchen mitbringen. Eine Frage habe ich noch: Wann genau soll ich kommen? Beginnt die Feier am Nachmittag oder am Abend? Bitte gib mir kurz Bescheid. Ich freue mich schon sehr!\nLiebe Grüße\nDein/e ...",check:["Anrede und Gruß","alle 3 Punkte behandelt","ungefähr 80 Wörter","informelle Sprache (du)"]},
+{teil:"Aufgabe 2 · Meinung/Forum (~80 Wörter)",hilfe_id:"Pendapat di forum.",situation:"In einem Forum wird über Handys in der Schule diskutiert. Schreibe deine Meinung.",stichpunkte:["Nenne einen Vorteil.","Nenne einen Nachteil.","Sage, was du denkst."],muster:"Ich finde das Thema sehr interessant. Einerseits haben Handys Vorteile: Man kann schnell Informationen suchen und die Eltern erreichen. Andererseits gibt es Nachteile, weil viele Schüler abgelenkt sind. Meiner Meinung nach sollten Handys in den Pausen erlaubt, aber im Unterricht ausgeschaltet sein. So nutzt man die Vorteile und vermeidet die Nachteile.",check:["eigene Meinung klar","ein Vorteil und ein Nachteil","Begründungen","Konnektoren (einerseits/andererseits)"]},
+{teil:"Aufgabe 3 · halbformell (~40 Wörter)",hilfe_id:"Pesan semi-formal.",situation:"Du kannst morgen nicht zum Deutschkurs kommen. Schreibe an deine Lehrerin, Frau Berg.",stichpunkte:["Entschuldige dich.","Nenne den Grund.","Frage nach den Hausaufgaben."],muster:"Sehr geehrte Frau Berg,\nleider kann ich morgen nicht zum Kurs kommen, weil ich einen Arzttermin habe. Das tut mir sehr leid. Könnten Sie mir bitte sagen, welche Hausaufgaben ich machen soll? Vielen Dank im Voraus.\nMit freundlichen Grüßen\n...",check:["höfliche Anrede","Entschuldigung","Grund genannt","Frage + höflicher Schluss"]},
+{teil:"Aufgabe 1 · informell (~80 Wörter)",hilfe_id:"Email tentang liburan.",situation:"Schreibe deinem Freund Jonas eine E-Mail über deinen letzten Urlaub.",stichpunkte:["Wohin bist du gefahren?","Was hast du gemacht?","Würdest du den Ort empfehlen?"],muster:"Lieber Jonas,\nwie geht es dir? Ich muss dir von meinem Urlaub erzählen. Ich war zwei Wochen auf Bali. Das Wetter war wunderbar und das Essen lecker. Ich bin viel geschwommen, habe Tempel besucht und Surfen ausprobiert. Am meisten haben mir die freundlichen Menschen gefallen. Ich kann dir die Insel sehr empfehlen!\nViele Grüße\nDein/e ...",check:["Anrede und Gruß","alle 3 Punkte","Perfekt korrekt","ungefähr 80 Wörter"]},
+{teil:"Aufgabe 2 · Meinung/Forum (~80 Wörter)",hilfe_id:"Pendapat soal olahraga.",situation:"Im Forum geht es um die Frage: Sollte man jeden Tag Sport machen? Schreibe deine Meinung.",stichpunkte:["Nenne einen Vorteil von Sport.","Nenne ein mögliches Problem.","Schreibe, was du machst."],muster:"Ich denke, dass Sport wichtig ist. Ein Vorteil ist, dass man gesund und fit bleibt und Stress abbauen kann. Ein Problem ist, dass viele Menschen nach der Arbeit keine Energie mehr haben. Ich selbst gehe dreimal pro Woche joggen. Meiner Meinung nach reicht das, man muss nicht jeden Tag trainieren.",check:["klare Meinung","ein Vorteil und ein Problem","persönliches Beispiel","passende Konnektoren"]},
+{teil:"Aufgabe 3 · halbformell (~40 Wörter)",hilfe_id:"Komplain ke toko online.",situation:"Du hast online eine Jacke bestellt, aber die Größe ist falsch. Schreibe an den Online-Shop.",stichpunkte:["Beschreibe das Problem.","Sage, was du möchtest.","Bitte um eine schnelle Antwort."],muster:"Sehr geehrte Damen und Herren,\nich habe bei Ihnen eine blaue Jacke bestellt, leider ist die Größe zu klein. Ich möchte sie gern gegen Größe L umtauschen. Könnten Sie mir bitte sagen, wie ich sie zurückschicke? Über eine schnelle Antwort würde ich mich freuen.\nMit freundlichen Grüßen\n...",check:["höfliche Anrede","Problem beschrieben","Wunsch genannt","höfliche Bitte + Schluss"]},
+{teil:"Aufgabe 1 · informell (~80 Wörter)",hilfe_id:"Ajak teman bertemu.",situation:"Du möchtest dich am Wochenende mit deiner Freundin Sara treffen. Schreibe ihr eine Nachricht.",stichpunkte:["Schlage eine Aktivität vor.","Sage, wann du Zeit hast.","Frage, ob ihr das passt."],muster:"Liebe Sara,\nhast du am Samstag Zeit? Ich würde gern mit dir ins Schwimmbad gehen, das Wetter soll richtig schön werden. Ich könnte am Nachmittag, so gegen drei Uhr. Passt dir das oder hast du lieber am Sonntag Zeit? Schreib mir einfach kurz zurück. Ich freue mich auf dich!\nLiebe Grüße\nDein/e ...",check:["Anrede und Gruß","Vorschlag + Zeit + Frage","informell und freundlich","ungefähr 80 Wörter"]},
+{teil:"Aufgabe 3 · halbformell (~40 Wörter)",hilfe_id:"Permintaan informasi ke sekolah.",situation:"Du interessierst dich für einen Deutschkurs. Schreibe eine E-Mail an die Sprachschule.",stichpunkte:["Sage, woran du interessiert bist.","Frage nach Preis und Zeiten.","Frage nach einem Einstufungstest."],muster:"Sehr geehrte Damen und Herren,\nich interessiere mich für Ihren B1-Kurs. Könnten Sie mir bitte sagen, wann der Kurs stattfindet und was er kostet? Außerdem würde ich gern wissen, ob es einen Einstufungstest gibt. Vielen Dank für Ihre Hilfe.\nMit freundlichen Grüßen\n...",check:["höfliche Anrede","Interesse genannt","2 Fragen gestellt","höflicher Schluss"]}
+];
+
+/* =================== SPRECHEN (8) =================== */
+var SPRECHEN=[
+{teil:"Teil 1 · Gemeinsam etwas planen",hilfe_id:"Rencanakan bersama.",aufgabe:"Planen Sie zusammen einen Ausflug für Ihren Deutschkurs. Sprechen Sie über: Wohin? Wann? Wie kommt man hin? Was nimmt man mit?",muster:"Ich schlage vor, dass wir in den Zoo gehen. Was hältst du davon? – Wir könnten am Samstag fahren, weil dann niemand arbeitet. Am besten nehmen wir die S-Bahn, das ist günstig. Jeder sollte etwas zu essen und Wasser mitbringen. Bist du einverstanden?",tipps:"Mach Vorschläge (Ich schlage vor … / Wir könnten …), frag nach der Meinung, stimme zu oder lehne höflich ab.",tipps_id:"Beri usul, tanya pendapat, setuju/tolak sopan."},
+{teil:"Teil 2 · Ein Thema präsentieren",hilfe_id:"Presentasi sebuah topik.",aufgabe:"Präsentieren Sie das Thema Einkaufen – früher und heute. Sprechen Sie über Ihre Erfahrung, Ihr Heimatland und Vor- und Nachteile.",muster:"Ich möchte über das Einkaufen sprechen. Früher bin ich in kleine Geschäfte gegangen, heute kaufe ich oft online ein, weil das bequemer ist. In meinem Heimatland gehen viele gern auf den Markt. Ein Vorteil vom Online-Einkauf ist die Zeitersparnis, ein Nachteil ist, dass man die Waren nicht sehen kann. Zusammenfassend finde ich, dass beides Vorteile hat.",tipps:"Gliedere: Einleitung, Erfahrung, Heimatland, Vor-/Nachteile, Schluss.",tipps_id:"Susun: pembuka, pengalaman, negara asal, plus-minus, penutup."},
+{teil:"Teil 3 · Über ein Thema sprechen",hilfe_id:"Jawab pertanyaan penguji.",aufgabe:"Beantworten Sie: Kaufen Sie lieber online oder im Geschäft ein? Warum?",muster:"Das kommt darauf an. Kleidung kaufe ich lieber im Geschäft, weil ich sie anprobieren möchte. Bücher bestelle ich online, weil die Auswahl größer ist. Insgesamt mache ich beides, aber für wichtige Dinge gehe ich lieber ins Geschäft.",tipps:"Antworte mit Begründung (weil, denn) und Beispiel. Keine Ein-Wort-Antworten.",tipps_id:"Jawab dengan alasan & contoh."},
+{teil:"Teil 1 · Gemeinsam etwas planen",hilfe_id:"Rencanakan acara perpisahan.",aufgabe:"Planen Sie eine kleine Abschiedsfeier für eine Kollegin. Sprechen Sie über: Wo? Was essen/trinken? Welches Geschenk? Wer macht was?",muster:"Wie wäre es, wenn wir die Feier im Büro machen? Das ist einfach. Für das Essen könnten wir Pizza bestellen, und jeder bringt ein Getränk mit. Als Geschenk schlage ich einen Gutschein vor. Ich kann das Essen bestellen – kümmerst du dich um das Geschenk?",tipps:"Teilt Aufgaben auf (Ich kümmere mich um … / Kannst du …?).",tipps_id:"Bagi tugas dan tanggapi usul."},
+{teil:"Teil 2 · Ein Thema präsentieren",hilfe_id:"Presentasi soal hidup sehat.",aufgabe:"Präsentieren Sie das Thema Gesund leben. Sprechen Sie über Ihre Erfahrung, Ihr Heimatland und Vor- und Nachteile.",muster:"Heute spreche ich über Gesund leben. Für mich bedeutet das, ausgewogen zu essen und mich zu bewegen. Ich versuche, jeden Tag Obst zu essen. In meinem Heimatland kochen viele Familien selbst, was gesund ist. Ein Vorteil ist mehr Energie, ein Nachteil ist, dass gesundes Essen teurer sein kann. Insgesamt lohnt es sich aber.",tipps:"Sprich frei, in ganzen Sätzen, mit Beispielen.",tipps_id:"Bicara bebas, kalimat lengkap."},
+{teil:"Teil 3 · Über ein Thema sprechen",hilfe_id:"Jawab pertanyaan lanjutan.",aufgabe:"Beantworten Sie: Was machen Sie, um gesund zu bleiben? Was könnten Sie besser machen?",muster:"Um gesund zu bleiben, gehe ich regelmäßig spazieren und trinke viel Wasser. Außerdem gehe ich früh ins Bett. Besser machen könnte ich, dass ich weniger Süßigkeiten esse und öfter koche. Kleine Schritte helfen am meisten.",tipps:"Gib konkrete Beispiele und nutze Konnektoren (außerdem, deshalb).",tipps_id:"Beri contoh konkret."},
+{teil:"Teil 2 · Ein Thema präsentieren",hilfe_id:"Presentasi soal media sosial.",aufgabe:"Präsentieren Sie das Thema Soziale Medien. Sprechen Sie über Ihre Erfahrung, Ihr Heimatland und Vor- und Nachteile.",muster:"Ich spreche heute über soziale Medien. Ich benutze sie täglich, vor allem um mit Freunden in Kontakt zu bleiben. In meinem Heimatland sind soziale Medien sehr beliebt, besonders bei jungen Leuten. Ein Vorteil ist, dass man schnell Informationen bekommt. Ein Nachteil ist, dass man viel Zeit verliert. Meiner Meinung nach sollte man sie mit Maß benutzen.",tipps:"Nenne konkrete Beispiele aus deinem Alltag.",tipps_id:"Sebut contoh nyata dari keseharianmu."},
+{teil:"Teil 1 · Gemeinsam etwas planen",hilfe_id:"Rencanakan akhir pekan bersama.",aufgabe:"Planen Sie ein gemeinsames Wochenende mit Freunden. Sprechen Sie über: Was machen? Wann? Wo treffen? Wer bringt was mit?",muster:"Wollen wir am Sonntag ein Picknick im Park machen? Was meinst du? – Wir könnten uns um zwölf Uhr am Eingang treffen. Ich bringe Brötchen und Obst mit, kannst du Getränke besorgen? – Super, dann lade ich noch Lisa ein. Einverstanden?",tipps:"Reagiert aufeinander und trefft am Ende eine klare Entscheidung.",tipps_id:"Saling tanggapi dan ambil keputusan jelas."}
+];
+
+/* =================== VOKABELN (10 Themen) =================== */
+var VOCAB={
+"Arbeit & Beruf":[["die Bewerbung","lamaran kerja","Ich schreibe eine Bewerbung."],["der Lebenslauf","CV / riwayat hidup","Mein Lebenslauf ist eine Seite lang."],["das Vorstellungsgespräch","wawancara kerja","Morgen habe ich ein Vorstellungsgespräch."],["der Kollege","rekan kerja","Mein Kollege ist sehr nett."],["der Chef","atasan, bos","Der Chef ist im Urlaub."],["die Abteilung","departemen","Ich arbeite in der IT-Abteilung."],["die Besprechung","rapat","Die Besprechung ist um zehn."],["das Gehalt","gaji","Das Gehalt kommt am Monatsende."],["die Überstunden","lembur","Ich mache viele Überstunden."],["kündigen","mengundurkan diri","Sie hat ihren Job gekündigt."],["der Arbeitsvertrag","kontrak kerja","Ich habe den Vertrag unterschrieben."],["selbstständig","wiraswasta","Er ist selbstständig."],["die Pause","istirahat","In der Pause trinke ich Kaffee."],["die Erfahrung","pengalaman","Sie hat viel Erfahrung."]],
+"Gesundheit":[["die Gesundheit","kesehatan","Gesundheit ist wichtig."],["krank","sakit","Ich bin heute krank."],["die Krankheit","penyakit","Diese Krankheit ist harmlos."],["die Schmerzen","nyeri","Ich habe Rückenschmerzen."],["das Fieber","demam","Das Kind hat Fieber."],["die Erkältung","pilek","Ich habe eine Erkältung."],["der Husten","batuk","Mein Husten ist schlimm."],["das Medikament","obat","Nimm das Medikament zweimal am Tag."],["die Apotheke","apotek","Die Apotheke ist um die Ecke."],["das Rezept","resep dokter","Der Arzt gibt mir ein Rezept."],["sich erholen","pulih","Ich muss mich erholen."],["gesund","sehat","Sie isst sehr gesund."],["die Untersuchung","pemeriksaan","Die Untersuchung dauert kurz."],["die Krankenversicherung","asuransi kesehatan","Hast du eine Krankenversicherung?"]],
+"Reisen & Verkehr":[["die Reise","perjalanan","Die Reise war schön."],["der Flug","penerbangan","Der Flug dauert zwei Stunden."],["der Bahnhof","stasiun","Wir treffen uns am Bahnhof."],["der Flughafen","bandara","Der Flughafen ist weit weg."],["die Fahrkarte","tiket","Ich kaufe eine Fahrkarte."],["der Koffer","koper","Mein Koffer ist zu schwer."],["die Unterkunft","penginapan","Die Unterkunft war sauber."],["die Verspätung","keterlambatan","Der Zug hat Verspätung."],["umsteigen","ganti kendaraan","In Köln müssen wir umsteigen."],["die Sehenswürdigkeit","objek wisata","Die Stadt hat viele Sehenswürdigkeiten."],["buchen","memesan","Ich habe ein Hotel gebucht."],["der Reisepass","paspor","Vergiss den Reisepass nicht!"],["der Aufenthalt","masa tinggal","Der Aufenthalt war kurz."],["die Grenze","perbatasan","An der Grenze gab es Kontrolle."]],
+"Wohnen":[["die Wohnung","apartemen","Ich suche eine neue Wohnung."],["die Miete","sewa","Die Miete ist hoch."],["der Vermieter","pemilik sewa","Der Vermieter wohnt unten."],["die Möbel","perabotan","Wir kaufen neue Möbel."],["der Nachbar","tetangga","Mein Nachbar ist freundlich."],["umziehen","pindah rumah","Nächsten Monat ziehe ich um."],["die Nebenkosten","biaya tambahan","Die Nebenkosten sind extra."],["die Kaution","deposit","Die Kaution sind drei Monatsmieten."],["mieten","menyewa","Wir mieten ein Haus."],["gemütlich","nyaman","Die Wohnung ist gemütlich."]],
+"Essen & Einkaufen":[["das Frühstück","sarapan","Zum Frühstück esse ich Brot."],["das Mittagessen","makan siang","Das Mittagessen ist um eins."],["das Abendessen","makan malam","Was gibt es zum Abendessen?"],["der Markt","pasar","Auf dem Markt ist das Obst frisch."],["das Gemüse","sayur","Ich esse jeden Tag Gemüse."],["das Obst","buah","Obst ist gesund."],["frisch","segar","Das Brot ist frisch."],["die Rechnung","tagihan","Die Rechnung, bitte!"],["bestellen","memesan","Ich bestelle eine Pizza."],["das Angebot","diskon, penawaran","Heute gibt es ein Angebot."]],
+"Freizeit":[["die Freizeit","waktu luang","In meiner Freizeit lese ich."],["das Hobby","hobi","Mein Hobby ist Fotografieren."],["sich treffen","bertemu","Wir treffen uns am Samstag."],["der Verein","klub","Er ist in einem Fußballverein."],["die Veranstaltung","acara","Die Veranstaltung ist um acht."],["spazieren gehen","jalan-jalan","Ich gehe gern spazieren."],["sich entspannen","bersantai","Am Wochenende entspanne ich mich."],["die Ausstellung","pameran","Die Ausstellung ist kostenlos."],["der Eintritt","tiket masuk","Der Eintritt kostet zehn Euro."],["die Mitgliedschaft","keanggotaan","Die Mitgliedschaft ist günstig."]],
+"Bildung & Lernen":[["die Prüfung","ujian","Die Prüfung ist nächste Woche."],["der Unterricht","pelajaran","Der Unterricht beginnt um neun."],["die Hausaufgaben","PR / tugas rumah","Ich mache meine Hausaufgaben."],["die Note","nilai","Ich habe eine gute Note bekommen."],["bestehen","lulus","Ich hoffe, ich bestehe die Prüfung."],["wiederholen","mengulang","Ich wiederhole die Vokabeln."],["der Kurs","kursus","Der Kurs dauert acht Wochen."],["das Zeugnis","ijazah / rapor","Ich habe mein Zeugnis bekommen."],["der Fehler","kesalahan","Ich habe einen Fehler gemacht."],["üben","berlatih","Ich übe jeden Tag Deutsch."],["das Wissen","pengetahuan","Sein Wissen ist groß."],["sich konzentrieren","berkonsentrasi","Ich kann mich gut konzentrieren."]],
+"Umwelt & Natur":[["die Umwelt","lingkungan","Wir müssen die Umwelt schützen."],["der Müll","sampah","Ich trenne den Müll."],["das Klima","iklim","Das Klima verändert sich."],["die Energie","energi","Wir sparen Energie."],["recyceln","mendaur ulang","Wir recyceln Papier und Glas."],["der Wald","hutan","Im Wald ist es ruhig."],["die Luft","udara","Die Luft ist hier sauber."],["das Wasser","air","Wir sollten Wasser sparen."],["schützen","melindungi","Wir schützen die Natur."],["die Verschmutzung","pencemaran","Die Verschmutzung ist ein Problem."],["nachhaltig","berkelanjutan","Wir leben nachhaltig."],["der Klimawandel","perubahan iklim","Der Klimawandel betrifft alle."]],
+"Medien & Kommunikation":[["die Nachricht","pesan / berita","Ich habe dir eine Nachricht geschickt."],["das Internet","internet","Ich suche im Internet."],["die App","aplikasi","Ich nutze diese App jeden Tag."],["herunterladen","mengunduh","Ich lade die Datei herunter."],["das Handy","ponsel","Mein Handy ist kaputt."],["der Computer","komputer","Ich arbeite am Computer."],["die E-Mail","email","Ich schreibe eine E-Mail."],["sich anmelden","mendaftar / login","Ich melde mich online an."],["das Passwort","kata sandi","Ich habe mein Passwort vergessen."],["die Webseite","situs web","Die Webseite ist hilfreich."],["chatten","mengobrol (chat)","Wir chatten jeden Abend."],["die Werbung","iklan","Die Werbung nervt mich."]],
+"Gefühle & Charakter":[["glücklich","bahagia","Ich bin sehr glücklich."],["traurig","sedih","Sie war traurig."],["wütend","marah","Er ist wütend geworden."],["aufgeregt","gugup / bersemangat","Vor der Prüfung bin ich aufgeregt."],["müde","lelah","Ich bin heute müde."],["freundlich","ramah","Sie ist sehr freundlich."],["ehrlich","jujur","Er ist immer ehrlich."],["geduldig","sabar","Mein Lehrer ist geduldig."],["fleißig","rajin","Sie ist eine fleißige Studentin."],["nervös","gugup","Ich bin ein bisschen nervös."],["stolz","bangga","Ich bin stolz auf dich."],["zufrieden","puas","Ich bin mit dem Ergebnis zufrieden."]]
+};
+var THEMES=Object.keys(VOCAB);
+
+/* =================== TIPPS pro Modul =================== */
+var TIPS={
+lesen:{de:"<b>Lesen (65 Min, 5 Teile):</b> u.a. Überschriften zuordnen, Anzeigen passend wählen, Detailfragen. Lies zuerst die Fragen, dann suche gezielt im Text.",id:"<b>Membaca:</b> baca pertanyaan dulu, lalu cari di teks."},
+hoeren:{de:"<b>Hören (~40 Min, 4 Teile):</b> Ansagen, Gespräche, Interviews. Manche Texte hörst du zweimal. Notiere Schlüsselwörter.",id:"<b>Mendengarkan:</b> catat kata kunci, beberapa teks didengar dua kali."},
+schreiben:{de:"<b>Schreiben (60 Min, 3 Aufgaben):</b> Bearbeite ALLE Leitpunkte. Achte auf Anrede, Gruß und Konnektoren (weil, deshalb, trotzdem).",id:"<b>Menulis:</b> kerjakan SEMUA poin, perhatikan sapaan & konektor."},
+sprechen:{de:"<b>Sprechen (~15 Min, 3 Teile):</b> 1) gemeinsam planen, 2) präsentieren, 3) Rückfragen. Sprich frei, in ganzen Sätzen, gib Beispiele.",id:"<b>Berbicara:</b> bicara bebas, kalimat lengkap, beri contoh."},
+grammatik:{de:"<b>Grammatik & Wortschatz</b> ist die Basis für alle Teile. Schon ein paar Minuten täglich helfen viel.",id:"<b>Tata bahasa</b> adalah dasar semua bagian. Sedikit tiap hari sangat membantu."},
+vokabeln:{de:"<b>Wortschatz</b> lernt man am besten nach Themen und mit Wiederholung. Wiederhole regelmäßig die Karten, die du noch nicht kannst.",id:"<b>Kosakata</b> paling efektif per tema dan dengan pengulangan."}
+};
+
+var MODULES=[
+{id:"lesen",no:"01",icon:"\uD83D\uDCD6",de:"Lesen",sub:"Membaca",desc:"10 Texte \u00b7 auto-bewertet"},
+{id:"hoeren",no:"02",icon:"\uD83C\uDFA7",de:"H\u00f6ren",sub:"Mendengarkan",desc:"10 Audios \u00b7 auto-bewertet"},
+{id:"schreiben",no:"03",icon:"\u270D\uFE0F",de:"Schreiben",sub:"Menulis",desc:"8 Aufgaben + Muster"},
+{id:"sprechen",no:"04",icon:"\uD83C\uDFA4",de:"Sprechen",sub:"Berbicara",desc:"8 Aufgaben + Muster"},
+{id:"grammatik",no:"G",icon:"\uD83E\uDDE0",de:"Grammatik",sub:"Tata Bahasa",desc:"120 Aufgaben, gemischt"},
+{id:"vokabeln",no:"V",icon:"\uD83D\uDCC7",de:"Vokabeln",sub:"Kosakata",desc:"10 Themen, Karteikarten"},
+{id:"simulator",no:"\u23F1",icon:"\u23F1\uFE0F",de:"Pr\u00fcfung",sub:"Simulasi + Timer",desc:"Test unter Zeitdruck"},
+{id:"stats",no:"\u2605",icon:"\uD83D\uDCCA",de:"Fortschritt",sub:"Kemajuan",desc:"Statistik & Verlauf"}
+];
+
+/* =================== STORAGE =================== */
+var AKEY="goethe_b1_attempts_v3",VKEY="goethe_b1_vocab_v3";
+var session=[],vknown={};
+(function(){try{var s=localStorage.getItem(AKEY);if(s)session=JSON.parse(s)||[];}catch(e){}try{var v=localStorage.getItem(VKEY);if(v)vknown=JSON.parse(v)||{};}catch(e){}})();
+function saveAttempt(m,s,x){var a={m:m,s:s,x:x,p:Math.round(s/x*100),d:Date.now()};session.push(a);try{localStorage.setItem(AKEY,JSON.stringify(session));}catch(e){}}
+function saveVocab(){try{localStorage.setItem(VKEY,JSON.stringify(vknown));}catch(e){}}
+function clearAll(){session=[];vknown={};try{localStorage.removeItem(AKEY);localStorage.removeItem(VKEY);}catch(e){}render("stats");}
+
+/* =================== HELPERS =================== */
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function clone(q){return {f:q.f,o:q.o,c:q.c,de:q.de,id:q.id};}
+function esc(s){return (""+(s==null?"":s)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function speak(t,r){try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=r||.9;var go=function(){var v=window.speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.indexOf("de")===0;})[0];if(v)u.voice=v;window.speechSynthesis.speak(u);};if(window.speechSynthesis.getVoices().length)go();else window.speechSynthesis.onvoiceschanged=go;}catch(e){}}
+function modById(id){for(var i=0;i<MODULES.length;i++)if(MODULES[i].id===id)return MODULES[i];}
+function tipBox(id){var t=TIPS[id];if(!t)return"";return '<div class="tip">'+t.de+'<br><span class="id">'+t.id+'</span></div>';}
+var current={},vstate={},sim={};
+
+/* =================== ROUTER =================== */
+var app=document.getElementById("app");
+function render(view){
+ window.scrollTo(0,0);
+ try{window.speechSynthesis.cancel();}catch(e){}
+ if(window._tid){clearInterval(window._tid);window._tid=null;}
+ if(view==="home")return renderHome();
+ if(view==="lesen")return renderLesen();
+ if(view==="hoeren")return renderHoeren();
+ if(view==="grammatik")return renderGrammatik();
+ if(view==="schreiben")return renderSchreiben(0);
+ if(view==="sprechen")return renderSprechen(0);
+ if(view==="vokabeln")return renderVokabeln();
+ if(view==="simulator")return renderSimSetup();
+ if(view==="stats")return renderStats();
+}
+function shellHead(m,extra){return '<div class="top"><button class="back" onclick="render(\'home\')">\u2039 Men\u00fc</button><div><h2>'+m.de+'</h2><span class="sub">'+m.sub+'</span></div><div class="spacer"></div>'+(extra||"")+'</div>';}
+function foot(){return '<p class="foot">\u00dcbungstool, kein offizieller Test. Lesen/H\u00f6ren/Grammatik werden automatisch bewertet.<br><span class="id">Alat latihan, bukan tes resmi.</span></p>';}
+
+function renderHome(){
+ var cards=MODULES.map(function(m){return '<button class="mod" onclick="render(\''+m.id+'\')"><span class="no">'+m.no+'</span><div class="ic">'+m.icon+'</div><h3>'+m.de+'</h3><div class="sub">'+m.sub+'</div><p>'+m.desc+'</p></button>';}).join("");
+ app.innerHTML='<span class="kicker">Goethe-Zertifikat \u00b7 Niveau B1</span><h1>Dein B1-Trainer Pro</h1>'+
+ '<p class="lede">Alle Pr\u00fcfungsteile, Vokabeln und ein Pr\u00fcfungssimulator \u2013 mit Erkl\u00e4rungen auf <b>Deutsch</b> und <span class="id">Bahasa Indonesia</span>. Funktioniert offline.<br><span class="id">Semua bagian ujian + kosakata + simulasi. Bisa tanpa internet.</span></p>'+
+ '<div class="grid">'+cards+'</div>'+
+ '<div class="info"><p class="ih">\uD83C\uDF93 Aufbau der Pr\u00fcfung \u00b7 <span class="id">Struktur ujian</span></p><table><tbody>'+
+ '<tr><td>Lesen <span class="id">/ Membaca</span></td><td>65 Min \u00b7 5 Teile</td></tr>'+
+ '<tr><td>H\u00f6ren <span class="id">/ Mendengarkan</span></td><td>~40 Min \u00b7 4 Teile</td></tr>'+
+ '<tr><td>Schreiben <span class="id">/ Menulis</span></td><td>60 Min \u00b7 3 Aufgaben</td></tr>'+
+ '<tr><td>Sprechen <span class="id">/ Berbicara</span></td><td>~15 Min \u00b7 3 Teile</td></tr>'+
+ '</tbody></table><p style="font-size:12.5px;color:var(--soft);margin:10px 0 0;">Jedes Modul kann einzeln bestanden werden. <span class="id">Setiap modul bisa lulus terpisah.</span></p></div>'+foot();
+}
+
+/* ---------- practice quiz ---------- */
+function renderQuiz(modName,intro,questions){
+ current={mod:modName,qs:questions,picks:{}};
+ var qs=questions.map(function(q,i){
+  var opts=q.o.map(function(o,j){return '<button class="opt" id="o-'+i+'-'+j+'" onclick="answer('+i+','+j+')"><span class="key" id="k-'+i+'-'+j+'">'+"ABCD"[j]+'</span>'+esc(o)+'</button>';}).join("");
+  return '<div class="q'+(i===0?' first':'')+'"><span class="qnum">Frage '+(i+1)+'</span><p class="qtext">'+esc(q.f)+'</p>'+opts+'<div class="exp" id="e-'+i+'"><div class="de"><span class="flag" style="color:var(--red)">DE</span>'+esc(q.de)+'</div><div class="idn"><span class="flag" style="color:var(--blue)">ID</span>'+esc(q.id)+'</div></div></div>';
+ }).join("");
+ return intro+qs+'<div class="result" id="res"></div>';
+}
+function answer(i,j){
+ if(current.picks[i]!==undefined)return;current.picks[i]=j;
+ var q=current.qs[i],cor=q.c;
+ for(var k=0;k<q.o.length;k++){var b=document.getElementById("o-"+i+"-"+k);b.setAttribute("disabled","true");
+  if(k===cor){b.className="opt correct";document.getElementById("k-"+i+"-"+k).innerHTML="\u2713";}
+  else if(k===j){b.className="opt wrong";document.getElementById("k-"+i+"-"+k).innerHTML="\u2715";}}
+ document.getElementById("e-"+i).className="exp show";
+ if(Object.keys(current.picks).length===current.qs.length)finishQuiz();
+}
+function finishQuiz(){
+ var sc=0;for(var i=0;i<current.qs.length;i++)if(current.picks[i]===current.qs[i].c)sc++;
+ var mx=current.qs.length,pct=Math.round(sc/mx*100);saveAttempt(current.mod,sc,mx);
+ var msg=pct>=80?"Sehr gut! / Bagus sekali!":pct>=60?"Gut gemacht! / Kerja bagus!":"Weiter \u00fcben! / Terus berlatih!";
+ var route=current.mod==="Grammatik"?"grammatik":current.mod==="Lesen"?"lesen":"hoeren";
+ var el=document.getElementById("res");
+ el.innerHTML='<div class="score">'+sc+' / '+mx+'</div><div class="pct">'+pct+' % \u00b7 '+msg+'</div><button class="btn" onclick="render(\''+route+'\')">Nochmal / Lagi \u21bb</button>';
+ el.className="result show";el.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function renderLesen(){var m=modById("lesen"),t=shuffle(LESEN)[0];var intro=shellHead(m)+tipBox("lesen")+'<div class="card"><div class="passage"><h5>'+esc(t.titel)+'</h5>'+esc(t.text)+'</div>';app.innerHTML=renderQuiz("Lesen",intro,shuffle(t.fragen))+'</div>'+foot();}
+function renderHoeren(){var m=modById("hoeren"),t=shuffle(HOEREN)[0];
+ var bar='<div class="row" style="margin-bottom:6px;"><button class="ibtn" onclick="speak(current._skript)">\uD83D\uDD0A Anh\u00f6ren / Dengarkan</button><button class="ibtn" onclick="toggleTrans()">\uD83D\uDC41 <span id="ttl">Transkript zeigen</span></button></div><div class="passage" id="trans" style="display:none"><h5>'+esc(t.typ)+'</h5>'+esc(t.skript)+'</div>';
+ var intro=shellHead(m)+tipBox("hoeren")+'<div class="card">'+bar;app.innerHTML=renderQuiz("H\u00f6ren",intro,shuffle(t.fragen))+'</div>'+foot();
+ current._skript=t.skript;setTimeout(function(){speak(t.skript);},500);}
+function toggleTrans(){var e=document.getElementById("trans"),t=document.getElementById("ttl");if(e.style.display==="none"){e.style.display="block";t.textContent="Transkript verbergen";}else{e.style.display="none";t.textContent="Transkript zeigen";}}
+function renderGrammatik(){var m=modById("grammatik");var intro=shellHead(m)+tipBox("grammatik")+'<div class="card"><span class="badge">10 gemischte Aufgaben \u00b7 soal campuran</span>';app.innerHTML=renderQuiz("Grammatik",intro,shuffle(GRAMMATIK).slice(0,10))+'</div>'+foot();}
+
+/* ---------- Schreiben ---------- */
+function renderSchreiben(idx){
+ var m=modById("schreiben"),list=SCHREIBEN,t=list[idx];
+ var tabs=list.map(function(x,i){return '<button class="'+(i===idx?'on':'')+'" onclick="renderSchreiben('+i+')">'+(i+1)+'</button>';}).join("");
+ var sp=t.stichpunkte.map(function(s){return '<li>'+esc(s)+'</li>';}).join("");
+ app.innerHTML=shellHead(m)+tipBox("schreiben")+'<div class="card"><div class="seg" style="margin-bottom:14px;">'+tabs+'</div>'+
+ '<div class="prompt"><div class="row" style="align-items:flex-start"><div class="lab">'+esc(t.teil)+'</div><button class="ibtn" onclick="speak(document.getElementById(\'sit\').textContent)">\uD83D\uDD0A</button></div><p id="sit">'+esc(t.situation)+'</p><p class="id" style="font-size:13px">'+esc(t.hilfe_id)+'</p><ul>'+sp+'</ul></div>'+
+ '<textarea id="ta" placeholder="Schreibe hier deinen Text\u2026 / Tulis teksmu\u2026"></textarea>'+
+ '<div class="row" style="margin-top:11px;"><span class="badge" id="wc">0 W\u00f6rter</span><button class="btn" onclick="showMuster('+idx+')">Musterl\u00f6sung & Check \u25b8</button></div><div id="mz"></div></div>'+foot();
+ var ta=document.getElementById("ta");if(ta)ta.addEventListener("input",function(){var w=ta.value.trim()?ta.value.trim().split(/\s+/).length:0;document.getElementById("wc").textContent=w+" W\u00f6rter / kata";});
+}
+function showMuster(idx){var t=SCHREIBEN[idx];var ck=t.check.map(function(c,i){return '<li><input type="checkbox" id="ck'+i+'"><label for="ck'+i+'">'+esc(c)+'</label></li>';}).join("");
+ document.getElementById("mz").innerHTML='<div style="animation:fade .4s ease both"><h4>\uD83D\uDCDD Musterl\u00f6sung / Contoh jawaban</h4><div class="muster">'+esc(t.muster)+'<div style="margin-top:10px"><button class="ibtn" id="msp">\uD83D\uDD0A Anh\u00f6ren</button></div></div><h4>\u2713 Selbst-Check / Periksa sendiri</h4><p class="id" style="font-size:13px;margin:0 0 4px">Vergleiche deinen Text und hake ab:</p><ul class="check">'+ck+'</ul><div style="margin-top:14px"><button class="btn ghost" onclick="logPractice(\'Schreiben\')">Als ge\u00fcbt markieren / Selesai</button></div></div>';
+ var b=document.getElementById("msp");if(b)b.onclick=function(){speak(t.muster);};document.getElementById("mz").scrollIntoView({behavior:"smooth",block:"start"});}
+
+/* ---------- Sprechen ---------- */
+function renderSprechen(idx){
+ var m=modById("sprechen"),list=SPRECHEN,t=list[idx];
+ var tabs=list.map(function(x,i){return '<button class="'+(i===idx?'on':'')+'" onclick="renderSprechen('+i+')">'+(i+1)+'</button>';}).join("");
+ app.innerHTML=shellHead(m)+tipBox("sprechen")+'<div class="card"><div class="seg" style="margin-bottom:14px;">'+tabs+'</div>'+
+ '<div class="prompt"><div class="row" style="align-items:flex-start"><div class="lab">'+esc(t.teil)+'</div><button class="ibtn" id="asp">\uD83D\uDD0A</button></div><p style="font-family:\'Fraunces\',serif;font-size:17px">'+esc(t.aufgabe)+'</p><p class="id" style="font-size:13px">'+esc(t.hilfe_id)+'</p><p style="font-size:12.5px;color:var(--soft);margin-top:8px">\uD83D\uDCA1 '+esc(t.tipps)+' <span class="id">\u2014 '+esc(t.tipps_id)+'</span></p></div>'+
+ '<textarea id="ta" placeholder="Tippe deine Antwort\u2026 / Tulis jawabanmu\u2026" style="min-height:120px"></textarea>'+
+ '<div class="row" style="margin-top:11px;"><span class="badge">Tipp: laut sprechen! / ucapkan!</span><button class="btn" onclick="showSpr('+idx+')">Musterantwort \u25b8</button></div><div id="mz"></div></div>'+foot();
+ var a=document.getElementById("asp");if(a)a.onclick=function(){speak(t.aufgabe);};
+}
+function showSpr(idx){var t=SPRECHEN[idx];document.getElementById("mz").innerHTML='<div style="animation:fade .4s ease both"><h4>\uD83D\uDDE3 Musterantwort / Contoh jawaban</h4><div class="muster">'+esc(t.muster)+'<div style="margin-top:10px"><button class="ibtn" id="msp">\uD83D\uDD0A Anh\u00f6ren & nachsprechen</button></div></div><div style="margin-top:14px"><button class="btn ghost" onclick="logPractice(\'Sprechen\')">Als ge\u00fcbt markieren / Selesai</button></div></div>';
+ var b=document.getElementById("msp");if(b)b.onclick=function(){speak(t.muster);};document.getElementById("mz").scrollIntoView({behavior:"smooth",block:"start"});}
+function logPractice(m){saveAttempt(m,1,1);alert(m+" als ge\u00fcbt gespeichert. / tersimpan sebagai latihan.");}
+
+/* ---------- Vokabeln ---------- */
+function themeProgress(theme){var cards=VOCAB[theme],k=0;for(var i=0;i<cards.length;i++)if(vknown[cards[i][0]])k++;return {k:k,n:cards.length,p:Math.round(k/cards.length*100)};}
+function renderVokabeln(){
+ var m=modById("vokabeln");
+ var rows=THEMES.map(function(th,ti){var pr=themeProgress(th);
+  return '<button class="mod" style="grid-column:span 2" onclick="startVocabIdx('+ti+')"><div class="row"><div><h3 style="font-size:16px">'+esc(th)+'</h3><div class="badge">'+pr.k+' / '+pr.n+' gelernt \u00b7 dipelajari</div></div><span class="btn ghost" style="pointer-events:none">Lernen \u203a</span></div><div class="fc-prog" style="margin-top:10px"><div style="width:'+pr.p+'%"></div></div></button>';
+ }).join("");
+ app.innerHTML=shellHead(m)+tipBox("vokabeln")+'<p class="lede" style="margin:0 0 4px">Tippe eine Karte zum Umdrehen. Markiere, was du kannst.<br><span class="id">Ketuk kartu untuk membalik.</span></p><div class="grid">'+rows+'</div>'+foot();
+}
+function startVocabIdx(ti){
+ var theme=THEMES[ti];var cards=VOCAB[theme];
+ var unknown=cards.filter(function(c){return !vknown[c[0]];});
+ var knownC=cards.filter(function(c){return vknown[c[0]];});
+ var queue=shuffle(unknown).concat(shuffle(knownC));
+ if(queue.length===0)queue=shuffle(cards);
+ vstate={ti:ti,theme:theme,queue:queue,pos:0,flipped:false};
+ renderCard();
+}
+function renderCard(){
+ var m=modById("vokabeln");
+ if(vstate.pos>=vstate.queue.length){
+  var pr=themeProgress(vstate.theme);
+  app.innerHTML=shellHead(m)+'<div class="card"><div class="center"><div class="big">\uD83C\uDF89</div><p>Durchgang fertig! / Selesai!<br>Du kannst jetzt <b>'+pr.k+' von '+pr.n+'</b> W\u00f6rtern.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="startVocabIdx('+vstate.ti+')">Nochmal / Lagi \u21bb</button><button class="btn ghost" onclick="render(\'vokabeln\')">Themen / Tema</button></div></div></div>'+foot();
+  return;
+ }
+ var c=vstate.queue[vstate.pos];
+ app.innerHTML=shellHead(m,'<span class="badge">'+(vstate.pos+1)+' / '+vstate.queue.length+'</span>')+
+ '<div class="card"><div class="fc-prog"><div style="width:'+Math.round((vstate.pos)/vstate.queue.length*100)+'%;background:var(--red)"></div></div><div class="badge" style="margin-bottom:2px">'+esc(vstate.theme)+'</div>'+
+ '<div class="flip" id="flip" onclick="flipCard()"><div class="flip-in">'+
+ '<div class="face front"><div class="word">'+esc(c[0])+'</div><div class="hint">Tippen zum Umdrehen \u00b7 ketuk</div></div>'+
+ '<div class="face back"><div class="trans">'+esc(c[1])+'</div><div class="bsp">\u201E'+esc(c[2])+'\u201C</div><div class="hint" style="cursor:pointer" onclick="cardSpeak(event)">\uD83D\uDD0A Beispiel anh\u00f6ren</div></div>'+
+ '</div></div>'+
+ '<div class="fc-actions"><button class="btn ghost" onclick="markCard(false)">Noch \u00fcben \u21bb<br><span class="id" style="font-size:11px">belum bisa</span></button><button class="btn" onclick="markCard(true)">Kann ich \u2713<br><span class="id" style="font-size:11px">sudah bisa</span></button></div>'+
+ '</div>'+foot();
+ vstate.flipped=false;
+}
+function flipCard(){var f=document.getElementById("flip");if(!f)return;vstate.flipped=!vstate.flipped;f.className="flip"+(vstate.flipped?" flipped":"");}
+function cardSpeak(e){if(e&&e.stopPropagation)e.stopPropagation();var c=vstate.queue[vstate.pos];if(c)speak(c[2]);}
+function markCard(ok){var c=vstate.queue[vstate.pos];if(ok)vknown[c[0]]=1;else delete vknown[c[0]];saveVocab();vstate.pos++;renderCard();}
+
+/* ---------- Simulator ---------- */
+var SIM_TYPES=[
+ {id:"lesen",t:"Lesen",sub:"Membaca",time:720,desc:"2 Texte, 8 Fragen \u00b7 12 Min"},
+ {id:"hoeren",t:"H\u00f6ren",sub:"Mendengarkan",time:600,desc:"2 Audios, 8 Fragen \u00b7 10 Min"},
+ {id:"grammatik",t:"Grammatik",sub:"Tata Bahasa",time:600,desc:"15 Aufgaben \u00b7 10 Min"},
+ {id:"gemischt",t:"Gemischt",sub:"Campuran",time:1080,desc:"Lesen + H\u00f6ren + Grammatik \u00b7 18 Min"}
+];
+function renderSimSetup(){
+ var m=modById("simulator");
+ var cards=SIM_TYPES.map(function(s){return '<button class="mod" onclick="startSim(\''+s.id+'\')"><h3 style="font-size:16px">'+s.t+'</h3><div class="sub">'+s.sub+'</div><p>'+s.desc+'</p></button>';}).join("");
+ app.innerHTML=shellHead(m)+'<div class="card"><p style="margin:0 0 6px;font-size:14.5px"><b>So funktioniert es:</b> W\u00e4hle einen Test. Der Timer l\u00e4uft, es gibt <b>keine</b> sofortige R\u00fcckmeldung \u2013 erst am Ende siehst du Ergebnis und L\u00f6sungen (wie in der echten Pr\u00fcfung).</p><p class="id" style="font-size:13px;margin:0 0 14px">Pilih tes. Timer berjalan, tanpa umpan balik langsung. Hasil & pembahasan muncul di akhir.</p><div class="grid">'+cards+'</div></div>'+foot();
+}
+function startSim(type){
+ var conf=null;for(var i=0;i<SIM_TYPES.length;i++)if(SIM_TYPES[i].id===type)conf=SIM_TYPES[i];
+ var qs=[],sections=[];
+ function pushQ(q){q=clone(q);q.gi=qs.length;qs.push(q);return q;}
+ if(type==="lesen"||type==="gemischt"){var nt=type==="lesen"?2:1;shuffle(LESEN).slice(0,nt).forEach(function(t){var qq=shuffle(t.fragen).slice(0,4).map(pushQ);sections.push({kind:"text",titel:t.titel,text:t.text,qs:qq});});}
+ if(type==="hoeren"||type==="gemischt"){var nh=type==="hoeren"?2:1;shuffle(HOEREN).slice(0,nh).forEach(function(t){var qq=shuffle(t.fragen).slice(0,4).map(pushQ);sections.push({kind:"audio",titel:t.typ,script:t.skript,qs:qq});});}
+ if(type==="grammatik"||type==="gemischt"){var ng=type==="grammatik"?15:8;var qq=shuffle(GRAMMATIK).slice(0,ng).map(pushQ);sections.push({kind:"plain",titel:"Grammatik & Wortschatz",qs:qq});}
+ sim={type:type,label:conf.t,sections:sections,qs:qs,answers:{},remaining:conf.time};
+ renderSim();
+ window._tid=setInterval(tick,1000);
+}
+function fmt(s){var mm=Math.floor(s/60),ss=s%60;return (mm<10?"0":"")+mm+":"+(ss<10?"0":"")+ss;}
+function tick(){sim.remaining--;var el=document.getElementById("timer");if(el)el.textContent=fmt(sim.remaining);var bar=document.getElementById("tbar");if(bar&&sim.remaining<=60)bar.className="timerbar warn";if(sim.remaining<=0){clearInterval(window._tid);window._tid=null;finishSim(true);}}
+function simSpeak(si){if(sim.sections[si])speak(sim.sections[si].script);}
+function renderSim(){
+ var m=modById("simulator");
+ var body=sim.sections.map(function(sec,si){
+  var head='<div class="sec-title">'+esc(sec.titel)+'</div>';
+  if(sec.kind==="text")head+='<div class="passage">'+esc(sec.text)+'</div>';
+  if(sec.kind==="audio")head+='<div class="row" style="margin:8px 0"><button class="ibtn" onclick="simSpeak('+si+')">\uD83D\uDD0A Anh\u00f6ren / Dengarkan</button><span class="badge">kein Transkript / tanpa teks</span></div>';
+  var qq=sec.qs.map(function(q){var opts=q.o.map(function(o,j){return '<button class="opt" id="so-'+q.gi+'-'+j+'" onclick="simSelect('+q.gi+','+j+')"><span class="key" id="sk-'+q.gi+'-'+j+'">'+"ABCD"[j]+'</span>'+esc(o)+'</button>';}).join("");
+   return '<div class="q"><span class="qnum">Frage '+(q.gi+1)+'</span><p class="qtext">'+esc(q.f)+'</p>'+opts+'</div>';}).join("");
+  return head+qq;
+ }).join("");
+ app.innerHTML=shellHead(m)+
+ '<div class="timerbar" id="tbar"><span>\u23F1\uFE0F '+sim.label+' \u00b7 <span id="cnt">0</span>/'+sim.qs.length+'</span><span class="t" id="timer">'+fmt(sim.remaining)+'</span></div>'+
+ '<div class="card">'+body+'<div style="margin-top:20px;text-align:center"><button class="btn big" onclick="if(confirm(\'Test abgeben? / Selesai & lihat hasil?\'))finishSim(false)">Abgeben & Auswerten \u25b8</button></div></div><div id="simres"></div>'+foot();
+}
+function simSelect(gi,j){
+ sim.answers[gi]=j;
+ var q=null;for(var i=0;i<sim.qs.length;i++)if(sim.qs[i].gi===gi)q=sim.qs[i];
+ for(var k=0;k<q.o.length;k++){var b=document.getElementById("so-"+gi+"-"+k);if(b){b.className="opt"+(k===j?" sel":"");document.getElementById("sk-"+gi+"-"+k).innerHTML="ABCD"[k];}}
+ var c=document.getElementById("cnt");if(c)c.textContent=Object.keys(sim.answers).length;
+}
+function finishSim(timeout){
+ if(window._tid){clearInterval(window._tid);window._tid=null;}
+ var sc=0;sim.qs.forEach(function(q){if(sim.answers[q.gi]===q.c)sc++;});
+ var mx=sim.qs.length,pct=Math.round(sc/mx*100);saveAttempt("Simulator",sc,mx);
+ var review=sim.qs.map(function(q){var ua=sim.answers[q.gi];var uaT=ua===undefined?"\u2014 (keine Antwort / tidak dijawab)":q.o[ua];var ok=ua===q.c;
+  return '<div class="q"><span class="qnum">Frage '+(q.gi+1)+(ok?' \u2713':' \u2715')+'</span><p class="qtext">'+esc(q.f)+'</p><div class="opt '+(ok?'correct':'wrong')+'"><span class="key">'+(ok?'\u2713':'\u2715')+'</span>Deine Antwort: '+esc(uaT)+'</div>'+(ok?'':'<div class="opt correct"><span class="key">\u2713</span>Richtig: '+esc(q.o[q.c])+'</div>')+'<div class="exp show"><div class="de"><span class="flag" style="color:var(--red)">DE</span>'+esc(q.de)+'</div><div class="idn"><span class="flag" style="color:var(--blue)">ID</span>'+esc(q.id)+'</div></div></div>';}).join("");
+ var msg=pct>=80?"Sehr gut!":pct>=60?"Bestanden-Niveau! / Cukup!":"Weiter \u00fcben! / Terus berlatih!";
+ app.innerHTML=shellHead(modById("simulator"))+
+ '<div class="card"><div class="result show" style="display:block"><div class="score">'+sc+' / '+mx+'</div><div class="pct">'+pct+' % \u00b7 '+msg+(timeout?' \u00b7 \u23F1\uFE0F Zeit abgelaufen / waktu habis':'')+'</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="startSim(\''+sim.type+'\')">Neuer Test / Tes baru \u21bb</button><button class="btn ghost" onclick="render(\'simulator\')">Andere / Lain</button></div></div><h4 style="margin-top:22px">L\u00f6sungen / Pembahasan</h4>'+review+'</div>'+foot();
+ window.scrollTo(0,0);
+}
+
+/* ---------- Stats ---------- */
+function renderStats(){
+ var m=modById("stats");
+ var auto=session.filter(function(a){return a.x>1;});
+ var total=session.length;
+ var avg=auto.length?Math.round(auto.reduce(function(s,a){return s+a.p;},0)/auto.length):0;
+ var best=auto.length?Math.max.apply(null,auto.map(function(a){return a.p;})):0;
+ var vkTotal=0,vkKnown=0;THEMES.forEach(function(t){vkTotal+=VOCAB[t].length;VOCAB[t].forEach(function(c){if(vknown[c[0]])vkKnown++;});});
+ var mods=["Lesen","H\u00f6ren","Grammatik","Simulator","Schreiben","Sprechen"];
+ var bars=mods.map(function(mm){var arr=session.filter(function(a){return a.m===mm;});
+  if(!arr.length)return '<div class="bar-row"><span class="nm">'+mm+'</span><div class="bar-track"></div><span class="v">\u2013</span></div>';
+  var ws=arr.filter(function(a){return a.x>1;});
+  if(ws.length){var p=Math.round(ws.reduce(function(s,a){return s+a.p;},0)/ws.length);return '<div class="bar-row"><span class="nm">'+mm+'</span><div class="bar-track"><div class="bar-fill" style="width:'+p+'%"></div></div><span class="v">'+p+'%</span></div>';}
+  return '<div class="bar-row"><span class="nm">'+mm+'</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--blue)"></div></div><span class="v">'+arr.length+'\u00d7</span></div>';
+ }).join("");
+ var vkP=vkTotal?Math.round(vkKnown/vkTotal*100):0;
+ var vkBar='<div class="bar-row"><span class="nm">Vokabeln</span><div class="bar-track"><div class="bar-fill" style="width:'+vkP+'%;background:var(--green)"></div></div><span class="v">'+vkP+'%</span></div>';
+ var last=session.slice(-14).reverse().map(function(a){var d=new Date(a.d),dt=d.toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});var val=a.x>1?(a.s+"/"+a.x+" \u00b7 "+a.p+"%"):"ge\u00fcbt";return '<div class="h"><span>'+a.m+'</span><span class="dt">'+dt+' \u00b7 '+val+'</span></div>';}).join("");
+ app.innerHTML=shellHead(m)+'<div class="card">'+
+ '<div class="stat-row"><div class="stat-box"><div class="n">'+total+'</div><div class="l">Durchg\u00e4nge<br><span class="id">total</span></div></div><div class="stat-box"><div class="n">'+avg+'%</div><div class="l">\u00d8 Punkte<br><span class="id">rata-rata</span></div></div><div class="stat-box"><div class="n">'+best+'%</div><div class="l">Bestwert<br><span class="id">terbaik</span></div></div><div class="stat-box"><div class="n">'+vkKnown+'</div><div class="l">Vokabeln<br><span class="id">kata</span></div></div></div>'+
+ '<h4>Pro Bereich / Per bagian</h4>'+bars+vkBar+
+ '<h4>Verlauf / Riwayat</h4>'+(last?'<div class="hist">'+last+'</div>':'<p class="badge">Noch keine Daten. Mach einen Test! / Belum ada data.</p>')+
+ (total||vkKnown?'<div style="margin-top:16px;text-align:center"><button class="ibtn" onclick="if(confirm(\'Alle Daten l\u00f6schen? / Hapus semua data?\'))clearAll()">\uD83D\uDDD1 Daten l\u00f6schen / Hapus data</button></div>':'')+
+ '</div>'+foot();
+}
+
+render("home");
+</script>
+</body>
+</html>
